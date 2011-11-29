@@ -1,0 +1,10 @@
+Check out these example applications:
+
+### Provider examples
+
+- Rails 3.1 app with devise and doorkeeper: [Source Code](https://github.com/applicake/doorkeeper-provider-app) - [Live demo](http://doorkeeper-provider.herokuapp.com)
+
+### Client examples
+
+- Sinatra and OAuth2 gem: [Source Code](https://github.com/applicake/doorkeeper-sinatra-client) - [Live demo](http://doorkeeper-sinatra.herokuapp.com/).
+- Rails, OmniAuth and Devise: [Source Code](https://github.com/applicake/doorkeeper-devise-client) - [Live demo](http://doorkeeper-devise.herokuapp.com/).
