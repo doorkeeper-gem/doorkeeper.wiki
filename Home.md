@@ -15,7 +15,14 @@ We've built a simple provider demo using Devise. Check it out [here](http://door
 
 For more example applications, see this [page in the wiki](https://github.com/applicake/doorkeeper/wiki/Example-Applications).
 
-## How-to's
+## How to's
 
 - [Contributing](https://github.com/applicake/doorkeeper/wiki/Contributing)
+
+### Customization/Configuration
+
+- [Enable refresh token credentials](https://github.com/applicake/doorkeeper/wiki/Enable-Refresh-Token-Credentials)
+
+### Testing
+
 - [Testing your provider with OAuth2 gem](https://github.com/applicake/doorkeeper/wiki/Testing-your-provider-with-OAuth2-gem)
