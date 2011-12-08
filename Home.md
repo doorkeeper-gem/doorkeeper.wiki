@@ -22,6 +22,7 @@ For more example applications, see this [page in the wiki](https://github.com/ap
 ### Customization/Configuration
 
 - [Enable refresh token credentials](https://github.com/applicake/doorkeeper/wiki/Enable-Refresh-Token-Credentials)
+- [Using scopes](https://github.com/applicake/doorkeeper/wiki/Using-Scopes)
 
 ### Testing
 
