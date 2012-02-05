@@ -50,6 +50,54 @@ To understand refresh tokens better, we highly recommend to check out the spec p
 - http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-6
 - http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-10.4
 
+## Testing with OAuth2 gem
+
+Assuming that you have a provider with doorkeeper installed running on `localhost:3000`
+
+```ruby
+client = OAuth2::Client.new(client_id, client_secret, :site => site)
+puts client.auth_code.authorize_url(:redirect_uri => redirect_uri)
+# => http://localhost:3000/oauth/authorize?response_type=code&client_id=...&redirect_uri=http%3A%2F%2Flocalhost%3A9393%2Fcallback
+```
+
+Authorize the client and request the first access token with:
+
+```ruby
+token = client.auth_code.get_token(code, :redirect_uri => redirect_uri)
+# POST '/oauth/token' with grant_type set to authorization_code
+# => #<OAuth2::AccessToken:0x007fbcd38415b0 ...>
+```
+
+If you have enabled the refresh token, you can check the generated tokens with:
+
+```ruby
+token.token
+# => 'c6212bdd8e4a2dd8218ac22d9cc703eac5ac5f439bafd31594d96ce5be6effa0'
+token.refresh_token
+# => '4ffee626f0058e1bc1f1a29a76dc4ac5978b27e674f58b7e58f4bd6872b0452b'
+```
+
+When time passes and the access token expires, you can refresh the old token, so you can continue accessing the provider's API.
+
+```ruby
+token.expired?
+# => true
+
+new_token = token.refresh!
+# POST '/oauth/token' with grant_type set to refresh_token
+# => #<OAuth2::AccessToken:0x007fbcd1ae4850 ...>
+
+new_token.token
+# => '67aa16d8c0476d2fb478df2876f6d3d3b8eda0b5ff2020960a7d6ad781184258'
+
+new_token.refresh_token
+# => '3dde18e1532f1d6f256caa89c366cfed3cd5bce68066ac8f1dbb053dbf65b90f'
+```
+
+With this flow, you'll have access to the protected resources until the user revoke access to your application.
+
+You can see how to customize the [token expiration here](https://github.com/applicake/doorkeeper/wiki/Customizing-Access-Token-Expiration).
+
 ## Old versions of doorkeeper
 
 Refresh tokens requires database changes, so check out how to migrate from old versions of doorkeeper
