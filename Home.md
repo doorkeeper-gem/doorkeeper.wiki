@@ -27,4 +27,5 @@ For more example applications, see this [page in the wiki](https://github.com/ap
 
 ### Testing
 
+- [Testing controllers protected with doorkeeper](https://github.com/applicake/doorkeeper/wiki/Testing-protected-controllers)
 - [Testing your provider with OAuth2 gem](https://github.com/applicake/doorkeeper/wiki/Testing-your-provider-with-OAuth2-gem)
