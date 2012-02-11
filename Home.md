@@ -18,6 +18,7 @@ For more example applications, see this [page in the wiki](https://github.com/ap
 ## How to's
 
 - [Contributing](https://github.com/applicake/doorkeeper/wiki/Contributing)
+- [Upgrate Guide](https://github.com/applicake/doorkeeper/wiki/Migration-from-old-versions)
 
 ### Customization/Configuration
 
