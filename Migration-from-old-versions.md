@@ -1,3 +1,19 @@
+## From 0.2.x to 0.3.x
+
+Add indexes to database:
+
+```ruby 
+class UpgradeToVersion03 < ActiveRecord::Migration
+  def change
+    add_index :oauth_applications, :uid, :unique => true
+    add_index :oauth_access_grants, :token, :unique => true
+    add_index :oauth_access_tokens, :token, :unique => true
+    add_index :oauth_access_tokens, :resource_owner_id
+    add_index :oauth_access_tokens, :refresh_token, :unique => true
+  end
+end
+```
+
 ## From 0.1.x to 0.2.x
 
 ### API changes:
@@ -8,7 +24,7 @@
 ### Database changes:
 
 ```ruby
-class UpgradeVersion < ActiveRecord::Migration
+class UpgradeToVersion02 < ActiveRecord::Migration
   def change
     add_column :oauth_access_grants, :scopes, :string
 
