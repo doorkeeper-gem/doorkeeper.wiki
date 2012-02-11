@@ -1,5 +1,7 @@
 ## From 0.2.x to 0.3.x
 
+### Database changes:
+
 Add indexes to database:
 
 ```ruby 
