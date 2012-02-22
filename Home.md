@@ -19,6 +19,7 @@ For more example applications, see this [page in the wiki](https://github.com/ap
 
 - [Contributing](https://github.com/applicake/doorkeeper/wiki/Contributing)
 - [Upgrade Guide](https://github.com/applicake/doorkeeper/wiki/Migration-from-old-versions)
+- [Create a OmniAuth strategy for your provider](https://github.com/applicake/doorkeeper/wiki/Create-a-OmniAuth-strategy-for-your-provider)
 
 ### Customization/Configuration
 
