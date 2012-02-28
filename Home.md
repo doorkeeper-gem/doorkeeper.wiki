@@ -27,6 +27,7 @@ For more example applications, see this [page in the wiki](https://github.com/ap
 - [Customize access token expiration time](https://github.com/applicake/doorkeeper/wiki/Customizing-Access-Token-Expiration)
 - [Enable refresh token credentials](https://github.com/applicake/doorkeeper/wiki/Enable-Refresh-Token-Credentials)
 - [Using scopes](https://github.com/applicake/doorkeeper/wiki/Using-Scopes)
+- [Customizing Views](https://github.com/applicake/doorkeeper/wiki/Customizing-views)
 
 ### Testing
 
