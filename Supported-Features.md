@@ -4,6 +4,7 @@ Here's the feature list we support from OAuth 2 Spec:
 - Access Token Scopes: http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-3.3
 - Refresh token: http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-1.5
 - Implicit grant: http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-4.2
+- Resource Owner Password Credentials: http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-4.3
 
 ## To do
 
@@ -12,6 +13,5 @@ Here's the feature list we support from OAuth 2 Spec:
 
 ### Flows
 
-- Resource Owner Password Credentials: http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-4.3
 - Client Credentials: http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-4.4
 - Extensions flow: http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-4.5
