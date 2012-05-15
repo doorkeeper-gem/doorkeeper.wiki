@@ -43,7 +43,7 @@ This example was extracted from our live [demo](http://doorkeeper-provider.herok
 
 ## OmniAuth Strategy
 
-If you want to provider your API users an OmniAuth strategy, you'll need this snippet:
+If you want to provide your API users an OmniAuth strategy, you'll need this snippet:
 
 ```ruby
 module OmniAuth
