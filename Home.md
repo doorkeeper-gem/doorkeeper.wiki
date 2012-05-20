@@ -30,6 +30,7 @@ For more example applications, see this [page in the wiki](https://github.com/ap
 - [Using scopes](https://github.com/applicake/doorkeeper/wiki/Using-Scopes)
 - [Customizing Views](https://github.com/applicake/doorkeeper/wiki/Customizing-views)
 - [Changing how clients are authenticatied](https://github.com/applicake/doorkeeper/wiki/Changing-how-clients-are-authenticatied)
+- [Authenticating using Clearance/DIY](https://github.com/applicake/doorkeeper/wiki/Authenticating-using-Clearance-DIY)
 
 ### Testing
 
