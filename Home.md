@@ -11,7 +11,15 @@ More info:
 
 ## See it in action
 
+### Demo app
+
 We've built a simple provider demo using Devise. Check it out [here](http://doorkeeper-provider.herokuapp.com/).
+
+### Screencast @ railscasts.com
+
+![railscasts](http://railscasts.com/assets/episodes/stills/353-oauth-with-doorkeeper.png?1337840545)
+
+[#353 OAuth with Doorkeeper](http://railscasts.com/episodes/353-oauth-with-doorkeeper)
 
 For more example applications, see this [page in the wiki](https://github.com/applicake/doorkeeper/wiki/Example-Applications).
 
