@@ -1,3 +1,34 @@
+## From 0.3.x to 0.4.x
+
+### Database changes:
+
+The column `resource_owner_id` accepts null values, since we now support Client Credentials flow.
+
+### API changes:
+
+#### Scopes
+
+Two things were changed in scopes
+
+- The configuration for scopes has changed. You now have to use `default_scopes` and `optional_scopes` instead of the `authorization_scopes` block:
+
+```ruby
+Doorkeeper.configure do
+  default_scopes  :public
+  optional_scopes :write, :update
+end
+```
+
+- You have to translate your scopes into a your application's locale file.
+
+```yaml
+en:
+  doorkeeper:
+    scopes:
+      public: "Access your public data"
+      write:  "Update your data"
+```
+
 ## From 0.2.x to 0.3.x
 
 ### Database changes:
