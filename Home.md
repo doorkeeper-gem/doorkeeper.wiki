@@ -31,7 +31,11 @@ For more example applications, see this [page in the wiki](https://github.com/ap
 - [Upgrade Guide](https://github.com/applicake/doorkeeper/wiki/Migration-from-old-versions)
 - [Create a OmniAuth strategy for your provider](https://github.com/applicake/doorkeeper/wiki/Create-a-OmniAuth-strategy-for-your-provider)
 - [Conditionally requiring OAuth token](https://github.com/applicake/doorkeeper/wiki/Conditionally-requiring-OAuth-token)
+
+### Flows
+
 - [Using Resource Owner Password Credentials flow](https://github.com/applicake/doorkeeper/wiki/Using-Resource-Owner-Password-Credentials-flow)
+- [Client Credentials flow](https://github.com/applicake/doorkeeper/wiki/Client-Credentials-flow)
 
 ### Customization/Configuration
 
