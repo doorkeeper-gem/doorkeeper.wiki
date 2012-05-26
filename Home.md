@@ -2,7 +2,7 @@ Welcome to the doorkeeper wiki!
 
 ## About
 
-Doorkeeper is an OAuth 2 provider for Rails. It's built on top of Rails engines. The gem is in active development and so far it does not support all protocol flows, but we will [gradually introduce other flows](https://github.com/applicake/doorkeeper/wiki/Supported-Features).
+Doorkeeper is an OAuth 2 provider for Rails. It's built on top of Rails engines. The gem is in active development. So far it **supports all protocol flows**, but we will still have to work on [few missing pieces](https://github.com/applicake/doorkeeper/wiki/Supported-Features).
 
 More info:
 
@@ -14,6 +14,8 @@ More info:
 ### Demo app
 
 We've built a simple provider demo using Devise. Check it out [here](http://doorkeeper-provider.herokuapp.com/).
+
+![gpoy](https://img.skitch.com/20120526-qg5txw4wbd6ib5133h8mmtdbcm.png)
 
 ### Screencast @ railscasts.com
 
