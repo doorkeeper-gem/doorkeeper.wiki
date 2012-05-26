@@ -4,6 +4,10 @@
 
 The column `resource_owner_id` accepts null values, since we now support Client Credentials flow.
 
+```ruby
+change_column :oauth_access_tokens, :resource_owner_id, :integer, :null => true
+```
+
 ### API changes:
 
 #### Scopes
