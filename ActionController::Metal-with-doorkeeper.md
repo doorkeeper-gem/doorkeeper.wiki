@@ -1,3 +1,5 @@
+**version +0.4.1**
+
 If you're using `ActionController::Metal` for your API and you want to protect it with doorkeeper OAuth, you just need to include a few modules:
 
 ```ruby
