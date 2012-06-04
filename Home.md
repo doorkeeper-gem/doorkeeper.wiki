@@ -44,6 +44,7 @@ For more example applications, see this [page in the wiki](https://github.com/ap
 - [Enable refresh token credentials](https://github.com/applicake/doorkeeper/wiki/Enable-Refresh-Token-Credentials)
 - [Using scopes](https://github.com/applicake/doorkeeper/wiki/Using-Scopes)
 - [Customizing Views](https://github.com/applicake/doorkeeper/wiki/Customizing-views)
+- [Customizing Routes](https://github.com/applicake/doorkeeper/wiki/Customizing-routes)
 - [Changing how clients are authenticatied](https://github.com/applicake/doorkeeper/wiki/Changing-how-clients-are-authenticatied)
 - [Authenticating using Clearance/DIY](https://github.com/applicake/doorkeeper/wiki/Authenticating-using-Clearance-DIY)
 
