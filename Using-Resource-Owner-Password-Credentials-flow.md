@@ -5,10 +5,11 @@ In this flow, a token is requested in exchange for the resource owner credential
 To use this flow you first have to tell doorkeeper how to authenticate the resource owner with username/password:
 
 ```ruby
-  # doorkeeper.rb
+Doorkeeper.configure do
   resource_owner_from_credentials do |routes|
     User.authenticate!(params[:username], params[:password])
   end
+end
 ```
 
 This is basically everything you need to do.
@@ -22,17 +23,27 @@ client = OAuth2::Client.new('the_client_id', 'the_client_secret', :site => "http
 access_token = client.password.get_token('user@example.com', 'sekret')
 ```
 
-That will make a POST request to the OAuth providers "/oauth/token" endpoint, with the params:
+That will make a POST request to the OAuth providers `/oauth/token` endpoint, with the params:
 
-```
-"grant_type"    => "password"
-"username"      => "user@example.com"
-"password"      => "sekret"
-"client_id"     => "the_client_id"
-"client_secret" => "the_client_secret"
+```json
+{
+  "grant_type"    : "password",
+  "username"      : "user@example.com",
+  "password"      : "sekret",
+  "client_id"     : "the_client_id",
+  "client_secret" : "the_client_secret"
+}
 ```
 
-Then, you'll receive the access token back in the response.
+Then, you'll receive the access token back in the response:
+
+```json
+{
+  "access_token": "1f0af717251950dbd4d73154fdf0a474a5c5119adad999683f5b450c460726aa",
+  "token_type": "bearer",
+  "expires_in": 7200
+}
+```
 
 Links:
 
