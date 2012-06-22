@@ -21,10 +21,10 @@ Configure the scopes in `initializers/doorkeeper.rb`:
 ```ruby
 Doorkeeper.configure do
   # if no scope was requested, this will be the default
-  default_scope :public
+  default_scopes :public
 
   # other available scopes
-  optional_scope :admin, :write
+  optional_scopes :admin, :write
 end
 ```
 
