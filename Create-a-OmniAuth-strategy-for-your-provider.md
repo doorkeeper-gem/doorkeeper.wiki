@@ -54,7 +54,7 @@ module OmniAuth
 
       option :client_options, {
         :site => "http://my_awesome_application.com",
-        :authorize_path => "/oauth/authorize"
+        :authorize_url => "/oauth/authorize"
       }
 
       uid { raw_info["id"] }
