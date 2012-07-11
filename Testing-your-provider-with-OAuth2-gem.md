@@ -53,3 +53,14 @@ JSON.parse(response.body)
 ```
 
 Congratulations! You just made your first request to the doorkeeper provider!
+
+## RSpec
+
+For testing with RSpec you will need to point Faraday to the current running Rack (test) application.
+
+``` ruby
+@oauth = OAuth2::Client.new('client_id', 'client_secret') do |b|
+  b.request :url_encoded
+  b.adapter :rack, Rails.application
+end
+```
