@@ -20,3 +20,20 @@ end
 This is the bare minimum to get either an `:unauthorized` response (that's why the Head module was included) or a authorized response with the response body.
 
 Since doorkeeper uses a before filter, you need to include the `AbstractController::Callbacks` module.
+
+### Rocket Pants integration
+
+If you use [rocket pants gem](https://github.com/filtersquad/rocket_pants), you need to include these modules:
+
+```ruby
+class MetalController < RocketPants::Base
+  include ActionController::Head
+  include Doorkeeper::Helpers::Filter
+
+  version 1
+
+  doorkeeper_for :all
+end
+```
+
+Check out the related question in [stack overflow](http://stackoverflow.com/questions/11383111/how-to-use-both-rocket-pants-and-doorkeeper-in-the-same-rails-application)
