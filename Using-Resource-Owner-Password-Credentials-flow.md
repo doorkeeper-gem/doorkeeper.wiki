@@ -14,6 +14,17 @@ end
 
 This is basically everything you need to do.
 
+Newer version of devise don't provide authenticate! anymore. But you can use something like the following:
+
+```ruby
+Doorkeeper.configure do
+  resource_owner_from_credentials do |routes|
+    u = User.find_for_database_authentication(:email => params[:username])
+    u if u && u.valid_password?(params[:password])
+  end
+end
+```
+
 ### Testing
 
 For testing you can use the `oauth2` ruby gem:
