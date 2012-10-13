@@ -1,8 +1,21 @@
 ## From 0.4.x to 0.5.x
 
+### Rails engine:
+
+Doorkeeper is not an isolated engine anymore. Which means that most of paths and old related engine methods won't work. Here's a list of things that changed:
+
+- `mount Doorkeeper::Engine` won't work. Replace it with `use_doorkeeper` in your `config/routes.rb` file
+- All route paths have changed. If you generated all views of use custom ones you'll have to append `oauth_` to each of them:
+
+```ruby
+# also applies to prefixes (edit_ and new_)
+authorized_applications(_path|_url) => oauth_authorized_applications(_path|_url)
+applications(_path|_url)            => oauth_applications(_path|_url)
+authorization(_path|_url)           => oauth_authorization(_path|_url)
+```
+
 ### API changes:
 
-- Doorkeeper is not an isolated engine anymore. Which means that `mount Doorkeeper::Engine` won't work. Replace it with `use_doorkeeper` in your `config/routes.rb` file
 - The locale file has been update. You'll need to reinstall the file with `rails g doorkeeper:install` (ignore other existing files) to ensure the gem works properly.
 - Authorization code is now configurable:
 
