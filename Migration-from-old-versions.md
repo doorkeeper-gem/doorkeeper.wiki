@@ -1,3 +1,15 @@
+## From 0.4.x to 0.5.x
+
+### API changes:
+
+- Doorkeeper is not an isolated engine anymore. Which means that `mount Doorkeeper::Engine` won't work. Replace it with `use_doorkeeper` in your `config/routes.rb` file
+- The locale file has been update. You'll need to reinstall the file with `rails g doorkeeper:install` (ignore other existing files) to ensure the gem works properly.
+- Authorization code is now configurable:
+
+```ruby
+authorization_code_expires_in 10.minutes
+```
+
 ## From 0.3.x to 0.4.x
 
 ### Database changes:
