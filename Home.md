@@ -19,7 +19,7 @@ We've built a simple provider demo using Devise. Check it out [here](http://door
 
 ### Screencast @ railscasts.com
 
-![railscasts](http://railscasts.com/assets/episodes/stills/353-oauth-with-doorkeeper.png?1337840545)
+![railscasts](http://railscasts.com/static/episodes/stills/353-oauth-with-doorkeeper.png)
 
 [#353 OAuth with Doorkeeper](http://railscasts.com/episodes/353-oauth-with-doorkeeper)
 
