@@ -16,7 +16,7 @@ authorization(_path|_url)           => oauth_authorization(_path|_url)
 
 ### API changes:
 
-- The locale file has been update. You'll need to reinstall the file with `rails g doorkeeper:install` (ignore other existing files) to ensure the gem works properly.
+- The locale file has been updated. You'll need to reinstall the file with `rails g doorkeeper:install` (ignore other existing files) to ensure the gem works properly.
 - Authorization code is now configurable:
 
 ```ruby
