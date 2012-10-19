@@ -47,6 +47,7 @@ For more example applications, see this [page in the wiki](https://github.com/ap
 - [Customizing Routes](https://github.com/applicake/doorkeeper/wiki/Customizing-routes)
 - [Changing how clients are authenticatied](https://github.com/applicake/doorkeeper/wiki/Changing-how-clients-are-authenticatied)
 - [Authenticating using Clearance/DIY](https://github.com/applicake/doorkeeper/wiki/Authenticating-using-Clearance-DIY)
+- [Associate users to OAuth applications (ownership)](https://github.com/applicake/doorkeeper/wiki/Associate-users-to-OAuth-applications-(ownership))
 
 ### Testing
 
