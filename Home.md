@@ -64,3 +64,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 
 - [Testing controllers protected with doorkeeper](https://github.com/applicake/doorkeeper/wiki/Testing-protected-controllers)
 - [Testing your provider with OAuth2 gem](https://github.com/applicake/doorkeeper/wiki/Testing-your-provider-with-OAuth2-gem)
+
+## Some <3!
+
+Thanks to all that contributed to the gem! Check out the awesome [list of contributors here](https://github.com/applicake/doorkeeper/graphs/contributors)!
