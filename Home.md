@@ -25,29 +25,40 @@ We've built a simple provider demo using Devise. Check it out [here](http://door
 
 For more example applications, see this [page in the wiki](https://github.com/applicake/doorkeeper/wiki/Example-Applications).
 
+## Contributing
+
+All pull requests are welcome and we love them!!! If you want to contribute, please read the [guide](https://github.com/applicake/doorkeeper/wiki/Contributing)
+
+## Upgrading
+
+Doorkeeper is in constant development and things change fast! Check out the [upgrade guide](https://github.com/applicake/doorkeeper/wiki/Migration-from-old-versions) for more information.
+
 ## How to's
 
-- [Contributing](https://github.com/applicake/doorkeeper/wiki/Contributing)
-- [Upgrade Guide](https://github.com/applicake/doorkeeper/wiki/Migration-from-old-versions)
-- [Create a OmniAuth strategy for your provider](https://github.com/applicake/doorkeeper/wiki/Create-a-OmniAuth-strategy-for-your-provider)
 - [Conditionally requiring OAuth token](https://github.com/applicake/doorkeeper/wiki/Conditionally-requiring-OAuth-token)
-- [ActionController::Metal with doorkeeper](https://github.com/applicake/doorkeeper/wiki/ActionController::Metal-with-doorkeeper)
+- [Using ActionController::Metal with doorkeeper](https://github.com/applicake/doorkeeper/wiki/ActionController::Metal-with-doorkeeper)
+- [Using scopes](https://github.com/applicake/doorkeeper/wiki/Using-Scopes)
+
+### Extending
+
+- [Create a OmniAuth strategy for your provider](https://github.com/applicake/doorkeeper/wiki/Create-a-OmniAuth-strategy-for-your-provider)
+- [Associate users to OAuth applications (ownership)](https://github.com/applicake/doorkeeper/wiki/Associate-users-to-OAuth-applications-%28ownership%29)
 
 ### Flows
 
 - [Using Resource Owner Password Credentials flow](https://github.com/applicake/doorkeeper/wiki/Using-Resource-Owner-Password-Credentials-flow)
 - [Client Credentials flow](https://github.com/applicake/doorkeeper/wiki/Client-Credentials-flow)
 
-### Customization/Configuration
+### Configuration
 
-- [Customize token expiration time](https://github.com/applicake/doorkeeper/wiki/Customizing-Token-Expiration)
+- [Customize tokens expiration](https://github.com/applicake/doorkeeper/wiki/Customizing-Token-Expiration)
 - [Enable refresh token credentials](https://github.com/applicake/doorkeeper/wiki/Enable-Refresh-Token-Credentials)
 - [Using scopes](https://github.com/applicake/doorkeeper/wiki/Using-Scopes)
 - [Customizing Views](https://github.com/applicake/doorkeeper/wiki/Customizing-views)
 - [Customizing Routes](https://github.com/applicake/doorkeeper/wiki/Customizing-routes)
 - [Changing how clients are authenticatied](https://github.com/applicake/doorkeeper/wiki/Changing-how-clients-are-authenticatied)
 - [Authenticating using Clearance/DIY](https://github.com/applicake/doorkeeper/wiki/Authenticating-using-Clearance-DIY)
-- [Associate users to OAuth applications (ownership)](https://github.com/applicake/doorkeeper/wiki/Associate-users-to-OAuth-applications-%28ownership%29)
+
 
 ### Testing
 
