@@ -4,7 +4,7 @@ To test your provider, first make sure you have installed the [oauth2 gem](https
 
 Go to your provider and create a client for you. If you haven't set up a provider yet, you can download [this provider example](https://github.com/applicake/doorkeeper-provider-app) built with Devise.
 
-You can fill in any `redirect uri` for now since we're not using an web app. For testing purposes, fill in with `http://localhost:8000`.
+You can fill in any `redirect uri` for now since we're not using an web app. For testing purposes, fill in with `urn:ietf:wg:oauth:2.0:oob`. This will tell doorkeeper to display the authorization code instead of redirecting to a client application (that you don't have now).
 
 To setup the client, go to your terminal and fire up `irb` and type:
 
@@ -30,9 +30,13 @@ client.auth_code.authorize_url(:redirect_uri => redirect_uri)
 # => http://localhost:3000/oauth/authorize?response_type=code&client_id=...&redirect_uri=...
 ```
 
-Go to this url in your browser. You'll see the authorization endpoint. If you authorize, you'll be redirected to the client's `redirect uri` (localhost:8000).
+Go to this url in your browser. You'll see the authorization endpoint. If you click on `Authorize`, you'll see a page with the authorization code in it:
 
-You may get an error since this url points to nowhere but don't worry, in the returned url you'll see the `code` parameter. With this code you will request the access token.
+![gpoy](https://www.evernote.com/shard/s57/sh/6194cd58-ec90-4712-89a2-ca94d64aa918/2da49bed7503838fa03866e232a95bc2/res/b2ea7a22-cf97-4709-9a09-8c2e68522cd4/skitch.png)
+
+**NOTE:** You'll see this if you fill in the redirect uri of your client with `urn:ietf:wg:oauth:2.0:oob`. If you used another URL, then you'll get redirected to it with the `code` parameter in the query.
+
+With this code you will request the access token.
 
 ## Access token
 
@@ -65,7 +69,7 @@ For testing with RSpec you will need to point Faraday to the current running Rac
 end
 ```
 
-### complete example
+### Example using password credentials flow
 
 The following example shows an authentication test for the Resource Owner Password Credentials flow (using steak):
 
