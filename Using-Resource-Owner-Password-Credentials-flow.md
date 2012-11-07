@@ -32,6 +32,7 @@ For testing you can use the `oauth2` ruby gem:
 ```ruby
 client = OAuth2::Client.new('the_client_id', 'the_client_secret', :site => "http://example.com")
 access_token = client.password.get_token('user@example.com', 'sekret')
+puts access_token.token
 ```
 
 That will make a POST request to the OAuth providers `/oauth/token` endpoint, with the params:
