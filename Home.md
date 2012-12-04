@@ -58,6 +58,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 - [Using scopes](https://github.com/applicake/doorkeeper/wiki/Using-Scopes)
 - [Customizing Views](https://github.com/applicake/doorkeeper/wiki/Customizing-views)
 - [Customizing Routes](https://github.com/applicake/doorkeeper/wiki/Customizing-routes)
+- [Skipping Application Authorization](https://github.com/applicake/doorkeeper/wiki/Skipping-application-authorization)
 - [Changing how clients are authenticated](https://github.com/applicake/doorkeeper/wiki/Changing-how-clients-are-authenticated)
 - [Authenticating using Clearance/DIY](https://github.com/applicake/doorkeeper/wiki/Authenticating-using-Clearance-or-DIY)
 
