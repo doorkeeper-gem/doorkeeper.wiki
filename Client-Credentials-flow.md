@@ -11,7 +11,7 @@ To get an access token from client credentials flow, you have to do a `post` to 
     Content-Type: application/x-www-form-urlencoded;charset=UTF-8
     grant_type=client_credentials
 
-The Authorization header includes the encoded credentials for the client. For more information and options on how authenticate clients, check [this page in the wiki](https://github.com/applicake/doorkeeper/wiki/Changing-how-clients-are-authenticatied).
+The Authorization header includes the encoded credentials for the client. For more information and options on how authenticate clients, check [this page in the wiki](Changing-how-clients-are-authenticated).
 
 In ruby, it would be something like this:
 
