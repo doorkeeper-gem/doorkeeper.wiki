@@ -1,6 +1,6 @@
 Use [Redis Throttle](https://github.com/andreareginato/redis-throttle) to set a daily rate limit to your Rails app
 
-## Intall
+### Install
 
 Update your gem file and run `bundle`
 
@@ -8,7 +8,7 @@ Update your gem file and run `bundle`
 gem 'redis-throttle', git: 'git@github.com:andreareginato/redis-throttle.git'
 ```
 
-## Create your own Redis Throttle
+### Create your own Redis Throttle
 
 Subclass `Rack::RedisThrottle::Daily` and create your own rules. In this case we set the user id as the client identifier and we dinalically set the rate limit per user through the `user#rate_limit` field.
 
@@ -52,7 +52,8 @@ class DailyRateLimit < Rack::RedisThrottle::Daily
   end
 end
 ```
-## Configuration 
+
+### Configuration 
 
 ```ruby
 # config/application.rb
@@ -63,7 +64,7 @@ module App
     config.middleware.insert_after Rack::Lock, 'DailyRateLimit'
 ```
 
-## Rate limit headers
+### Rate limit headers
 
 `Rack::RedisThrottle` automatically sets two rate limits headers to let the 
 client know the max number of requests and the one availables.
@@ -78,7 +79,7 @@ When you exceed the API calls limit your request is forbidden.
     X-RateLimit-Limit: 5000
     X-RateLimit-Remaining: 0
 
-# Testing your apps
+### Testing your apps
 
 While testing your Rack app Mock the redis connection by requiring this file
 
