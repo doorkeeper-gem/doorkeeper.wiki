@@ -25,6 +25,19 @@ Doorkeeper.configure do
 end
 ```
 
+Alternatively, you can also run the authentication through warden. This requires some trickery though:
+
+```ruby
+Doorkeeper.configure do
+  resource_owner_from_credentials do |routes|
+    request.params[:user] = {:email => request.params[:username], :password => request.params[:password]}
+    request.env["devise.allow_params_authentication"] = true
+    request.env["warden"].authenticate!(:scope => :user)
+  end
+end
+```
+
+
 ### Testing
 
 For testing you can use the `oauth2` ruby gem:
