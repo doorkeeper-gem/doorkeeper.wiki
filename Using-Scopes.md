@@ -47,7 +47,7 @@ en:
 You can specify which actions require a specific access token scope. If the access token does not contain the any of the scopes passed, then you'll get a `401 unauthorized` response.
 
 ```ruby
-class ProtectedResourcesController < AppliactionController
+class ProtectedResourcesController < ApplicationController
   doorkeeper_for :index, :show,    :scopes => [:public]
   doorkeeper_for :update, :create, :scopes => [:write]
 
