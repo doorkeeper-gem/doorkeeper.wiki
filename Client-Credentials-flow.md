@@ -38,7 +38,7 @@ token = JSON.parse(response)["access_token"]
 # => 'a2982...'
 ```
 
-And then, you can request access to protected resources that does not require a resource owner:
+And then, you can request access to protected resources that do not require a resource owner:
 
 ```ruby
 RestClient.get 'http://localhost:3000/api/v1/profiles.json', { 'Authorization' => "Bearer #{token}" }
