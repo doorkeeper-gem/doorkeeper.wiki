@@ -9,6 +9,11 @@ More info:
 - [Supported OAuth 2 features](https://github.com/applicake/doorkeeper/wiki/Supported-Features)
 - [Supported Ruby & Rails versions](https://github.com/applicake/doorkeeper/wiki/Supported-Ruby-&-Rails-versions)
 
+## Finding help
+
+- [Stack overflow questions tagged as doorkeeper](http://stackoverflow.com/questions/tagged/doorkeeper)
+- [Google groups forum](https://groups.google.com/forum/?fromgroups#!forum/doorkeeper-gem)
+
 ## See it in action
 
 ### Demo app
