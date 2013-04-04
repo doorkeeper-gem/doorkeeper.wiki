@@ -10,7 +10,7 @@ gem 'redis-throttle', git: 'git@github.com:andreareginato/redis-throttle.git'
 
 ### Create your own Redis Throttle
 
-Subclass `Rack::RedisThrottle::Daily` and create your own rules. In this case we set the user id as the client identifier and we dinalically set the rate limit per user through the `user#rate_limit` field.
+Subclass `Rack::RedisThrottle::Daily` and create your own rules. In this case we set the user id as the client identifier and we dynamically set the rate limit per user through the `user#rate_limit` field.
 
 ```ruby
 # /lib/middlewares/daily_rate_limit
