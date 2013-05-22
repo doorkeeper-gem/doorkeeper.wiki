@@ -96,7 +96,7 @@ new_token.refresh_token
 
 With this flow, you'll have access to the protected resources until the user revokes access to your application.
 
-You can see how to customize the [token expiration here](https://github.com/applicake/doorkeeper/wiki/Customizing-Access-Token-Expiration).
+You can see how to customize the [token expiration here](https://github.com/applicake/doorkeeper/wiki/Customizing-Token-Expiration).
 
 ## Old versions of doorkeeper
 
