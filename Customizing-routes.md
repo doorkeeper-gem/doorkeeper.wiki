@@ -9,7 +9,7 @@ Rails.application.routes.draw do
 end
 ```
 
-This will mount following routes:
+This will mount the following routes:
 
     GET       /oauth/authorize
     POST      /oauth/authorize
@@ -20,7 +20,7 @@ This will mount following routes:
 
 # Version >= 0.5
 
-Doorkeeper routes accepts few customization options for generating routes in your application:
+Doorkeeper routes accept a few customization options for generating routes in your application:
 
 The basic generated routes are:
 
@@ -43,7 +43,7 @@ resources /oauth/applications
 
 ## Changing controllers
 
-You may want to change the controllers to you custom controllers with:
+You may want to change the controllers to your custom controllers with:
 
 ```ruby
 
@@ -55,7 +55,7 @@ Rails.application.routes.draw do
 end
 ```
 
-You'll need a `CustomApplicationsController` class in your `app/controllers`. If you want to extend the default behaviour, just inherit from `Doorkeeper::ApplicationsController`, for example:
+You'll need a `CustomApplicationsController` class in your `app/controllers`. If you want to extend the default behaviour, just inherit from `Doorkeeper::ApplicationsController`.  For example:
 
 ```ruby
 class CustomApplicationsController < Doorkeeper::ApplicationsController
