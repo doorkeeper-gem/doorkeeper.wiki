@@ -30,7 +30,7 @@ end
 
 ### Using helpers
 
-Since doorkeeper is an isolated engine, you'll have to prefix `main_app` in all routes and helpers that belongs to your application:
+Since doorkeeper is an isolated engine, you'll have to prefix `main_app` in all routes and helpers that belong to your application:
 
 ```erb
 <% if main_app.user_signed_in? %>
