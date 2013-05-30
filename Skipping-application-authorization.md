@@ -1,4 +1,4 @@
-Under some circumstances you might want to have applications auto-approved, so that the user skips the authorization step (for example if dealing with trusted a application).
+Under some circumstances you might want to have applications auto-approved, so that the user skips the authorization step (for example if dealing with a trusted application).
 
 This is possible via a configuration option `skip_authorization` which takes either `true` or `false`:
 
