@@ -88,7 +88,7 @@ class ProtectedResourcesController < AppliactionController
 end
 ```
 
-The code below means that for `index` and `show` actions you need an access token with `:public` scope and for `update` and `create` you need access token with `:write` scope. You may also decide that as long as someone has `:write` scope he may as well see the data and use something like this:
+The code above means that for `index` and `show` actions you need an access token with `:public` scope and for `update` and `create` you need access token with `:write` scope. You may also decide that as long as someone has `:write` scope he may as well see the data and use something like this:
 
 ```ruby
 doorkeeper_for :index, :show, :scopes => [:public, :write]
