@@ -112,3 +112,23 @@ resources /space/oauth/applications
 ```
 
 This also applies to constraints too.
+
+## Customizing scope
+
+You can customize doorkeeper default `oauth` scope:
+
+```ruby
+Rails.application.routes.draw do
+  use_doorkeeper :scope => 'oauth2'
+end
+```
+
+This will generate:
+
+```
+GET       /oauth2/authorize
+POST      /oauth2/authorize
+DELETE    /oauth2/authorize
+POST      /oauth2/token
+resources /oauth2/applications
+```
