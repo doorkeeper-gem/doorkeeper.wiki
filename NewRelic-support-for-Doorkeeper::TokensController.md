@@ -1,3 +1,5 @@
+# NewRelic suport
+
 By default, `/oauth/token` requests do not appear in NewRelic.
 
 In order to enable them, add bellow to `lib/doorkeeper/newrelic.rb`
