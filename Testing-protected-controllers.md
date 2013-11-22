@@ -7,7 +7,7 @@ in the majority of cases, you'll only need to stub the `doorkeeper_token` method
 ```ruby
 describe Api::V1::ProfilesController do
   describe 'GET #index' do
-    let(:token) { stub :accessible? => true }
+    let(:token) { double :accessible? => true }
 
     before do
       controller.stub(:doorkeeper_token) { token }
