@@ -1,4 +1,6 @@
-Refresh tokens are credentials used to obtain access tokens. For more information about how they work, check out the [OAuth 2 section about refresh tokens](http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-1.5).
+Refresh tokens are credentials used to obtain access tokens. For more information about how they work, check out the [OAuth 2 section about refresh tokens](http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-1.5). 
+
+In particular, note that access tokens obtained via the client credentials and implicit grant flows **can not** be refreshed using a refresh token.
 
 ## Configuration
 
