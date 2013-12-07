@@ -5,7 +5,7 @@ A message can be added to the response body in this case by defining a method in
 ```ruby
 class ApplicationController < ActiveController::Base
   def doorkeeper_unauthorized_render_options
-    {:json => {:error => "Not unauthorized"}}
+    {:json => {:error => "Not authorized"}}
   end
 end
 ```
