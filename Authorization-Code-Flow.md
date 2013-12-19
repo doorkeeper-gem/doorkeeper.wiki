@@ -1,3 +1,10 @@
+***
+Back to [[Auth User]]<br>
+Back to [[Zume apps API]]<br>
+Back to [[Distribute content]]<br>
+Back to [[Zume architecture home]]
+***
+
 Authorization code is probably the most used flow. It basically consists of an exchange of an `authorization` token for an `access token`. For more detailed info, check out the [RFC spec here](http://tools.ietf.org/html/rfc6749#section-4.1)
 
 The first step is to register your client app.
@@ -38,3 +45,10 @@ RestClient.post 'http://localhost:3000/oauth/token', parameters
 ```
 
 You can now make requests to the API with the access token returned.
+
+***
+Back to [[Auth User]]<br>
+Back to [[Zume apps API]]<br>
+Back to [[Distribute content]]<br>
+Back to [[Zume architecture home]]
+***
