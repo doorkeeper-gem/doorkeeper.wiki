@@ -4,7 +4,7 @@ To test your provider, first make sure you have installed the [oauth2 gem](https
 
 Go to your provider and create a client for you. If you haven't set up a provider yet, you can download [this provider example](https://github.com/applicake/doorkeeper-provider-app) built with Devise.
 
-You can fill in any `redirect uri` for now since we're not using an web app. For testing purposes, fill in with `urn:ietf:wg:oauth:2.0:oob`. This will tell doorkeeper to display the authorization code instead of redirecting to a client application (that you don't have now).
+You can fill in any `redirect uri` for now since we're not using a web app. For testing purposes, fill in with `urn:ietf:wg:oauth:2.0:oob`. This will tell doorkeeper to display the authorization code instead of redirecting to a client application (that you don't have now).
 
 To setup the client, go to your terminal and fire up `irb` and type:
 
