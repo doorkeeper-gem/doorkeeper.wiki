@@ -18,7 +18,7 @@ More info:
 
 ### Demo app
 
-We've built a simple provider demo using Devise. Check it out [here](http://doorkeeper-provider.herokuapp.com/).
+We've built a simple provider demo using Devise. Check it out [here](https://github.com/applicake/doorkeeper-provider-app).
 
 ![gpoy](https://img.skitch.com/20120526-qg5txw4wbd6ib5133h8mmtdbcm.png)
 
