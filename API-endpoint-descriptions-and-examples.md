@@ -30,11 +30,11 @@ corresponds to the OAuth 2 authorization endpoint, section 3.1
 
 ### curl command
 ```
-curl -F response_type=code 
--F client_id=9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f 
--F client_secret=d6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2 
--F redirect_uri=urn:ietf:wg:oauth:2.0:oob 
--F username=user@example.com 
+curl -F response_type=code \
+-F client_id=9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f \
+-F client_secret=d6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2 \
+-F redirect_uri=urn:ietf:wg:oauth:2.0:oob \
+-F username=user@example.com \
 -X POST http://localhost:3000/oauth/authorize
 ```
 
@@ -61,12 +61,12 @@ Help needed here.  Can't say what is going on or what this is supposed to do.
 
 ### curl command
 ```
-curl -F response_type=token 
--F access_token=dbaf97579826846f45fa37a923a4387474070e04323b22f499b7227a860bac920b0ee6560c2  
--F client_id=9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f 
--F client_secret=d6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2 
--F redirect_uri=urn:ietf:wg:oauth:2.0:oob 
--F username=user@example.com 
+curl -F response_type=token \
+-F access_token=dbaf97579826846f45fa37a923a4387474070e04323b22f499b7227a860bac920b0ee6560c2  \
+-F client_id=9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f \
+-F client_secret=d6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2 \
+-F redirect_uri=urn:ietf:wg:oauth:2.0:oob \
+-F username=user@example.com \
 -X DELETE http://localhost:3000/oauth/authorize
 ```
 ### command output
@@ -90,11 +90,11 @@ This corresponds to the token endpoint, section 3.2 of the OAuth 2 RFC
 
 ### curl command, authorization code grant
 ```
-curl -F grant_type=authorization_code 
--F client_id=9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f 
--F client_secret=d6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2 
--F code=fd0847dbb559752d932dd3c1ac34ff98d27b11fe2fea5a864f44740cd7919ad0 
--F redirect_uri=urn:ietf:wg:oauth:2.0:oob 
+curl -F grant_type=authorization_code \
+-F client_id=9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f \
+-F client_secret=d6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2 \
+-F code=fd0847dbb559752d932dd3c1ac34ff98d27b11fe2fea5a864f44740cd7919ad0 \
+-F redirect_uri=urn:ietf:wg:oauth:2.0:oob \
 -X POST http://localhost:3000/oauth/token
 ```
 ### command output
@@ -116,9 +116,9 @@ Completed 200 OK in 18ms
 ```
 ### curl command, password grant
 ```
-curl -F grant_type=password 
--F username=user@example.com 
--F password=doorkeeper 
+curl -F grant_type=password \
+-F username=user@example.com \
+-F password=doorkeeper \
 -X POST http://localhost:3000/oauth/token
 ```
 
@@ -145,10 +145,10 @@ Completed 200 OK in 106ms
 
 ### curl command, refresh token grant
 ```
-curl -F grant_type=refresh_token 
--F client_id=9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f 
--F client_secret=d6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2 
--F refresh_token=c65b265611713028344a2c285dfdc4e28f9ce2dbc36b9f7e12f626a3d106a304  
+curl -F grant_type=refresh_token \
+-F client_id=9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f \
+-F client_secret=d6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2 \
+-F refresh_token=c65b265611713028344a2c285dfdc4e28f9ce2dbc36b9f7e12f626a3d106a304 \
 -X POST http://localhost:3000/oauth/token
 ```
 
@@ -228,7 +228,7 @@ Web user interface for logged-in user displays a list of api client authorizatio
 
 ### curl command
 ```
-curl -F username=user@example.com 
+curl -F username=user@example.com \
 -X GET http://localhost:3000/oauth/authorized_applications
 ```
 
@@ -261,7 +261,7 @@ Destroys the identified api client authorization from a user.
 
 ### curl command
 ```
-curl -F username=user@example.com 
+curl -F username=user@example.com \
 -X DELETE http://localhost:3000/oauth/authorized_applications/1
 ```
 
