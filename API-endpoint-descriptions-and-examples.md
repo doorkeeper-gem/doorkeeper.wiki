@@ -115,6 +115,9 @@ Started POST "/oauth/token" for 127.0.0.1 at 2014-02-26 17:52:28 -0500
 Completed 200 OK in 18ms
 ```
 ### curl command, password grant
+Versions of Doorkeeper at and prior to 0.7.x might also require the client_id and client_secret.
+This API call will invoke the `resource_owner_from_credentials` defined in `config/initializers/doorkeeper.rb`
+to convert the username and password into a user.
 ```
 curl -F grant_type=password \
 -F username=user@example.com \
@@ -225,6 +228,7 @@ Deletes the specified authorized api client
 
 ## GET    /oauth/authorized_applications
 Web user interface for logged-in user displays a list of api client authorizations along with delete buttons.
+Invokes the `resource_owner_authenticator` method defined in `config/initializers/doorkeeper.rb` to authenticate the current user.
 
 ### curl command
 ```
@@ -258,6 +262,7 @@ Completed 200 OK in 5593ms (Views: 58.4ms | ActiveRecord: 1.8ms)
 
 ## DELETE /oauth/authorized_applications/:id
 Destroys the identified api client authorization from a user.
+Invokes the `resource_owner_authenticator` method defined in `config/initializers/doorkeeper.rb` to authenticate the current user.
 
 ### curl command
 ```
