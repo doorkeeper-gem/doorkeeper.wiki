@@ -10,3 +10,4 @@ Check out these example applications:
 - Sinatra and OAuth2 gem: [Source Code](https://github.com/applicake/doorkeeper-sinatra-client) - [Live demo](http://doorkeeper-sinatra.herokuapp.com/).
 - Rails, OmniAuth and Devise: [Source Code](https://github.com/applicake/doorkeeper-devise-client) - [Live demo](http://doorkeeper-devise.herokuapp.com/).
 - Chrome Extension client (by [@hitupalex](https://github.com/hitupalex)): [Source Code](https://github.com/hitupalex/doorkeeper-chrome-extension)
+- iOS iPhone sample client: [XCode project](https://github.com/telegraphy-interactive/OAuthClientSetup)
