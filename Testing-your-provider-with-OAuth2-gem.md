@@ -98,3 +98,5 @@ feature 'OAuth authorization' do
   end
 end
 ```
+
+To get this example above to work you'll also have to follow the [Using Resource Owner Password Credentials flow](https://github.com/applicake/doorkeeper/wiki/Using-Resource-Owner-Password-Credentials-flow).
