@@ -75,6 +75,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 - [Changing how clients are authenticated](https://github.com/applicake/doorkeeper/wiki/Changing-how-clients-are-authenticated)
 - [Authenticating using Clearance/DIY](https://github.com/applicake/doorkeeper/wiki/Authenticating-using-Clearance-or-DIY)
 - [Customizing the response body when unauthorized](https://github.com/applicake/doorkeeper/wiki/Customizing-the-response-body-when-unauthorized)
+- [Enabling Basic authorization for access tokens](https://github.com/applicake/doorkeeper/wiki/Enable-Basic-authorization-for-access-tokens)
 
 
 ### Testing
