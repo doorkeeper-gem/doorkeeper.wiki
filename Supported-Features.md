@@ -6,6 +6,7 @@ Here's the feature list we support from OAuth 2 Spec:
 - Implicit grant: http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-4.2
 - Resource Owner Password Credentials: http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-4.3
 - Client Credentials: http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-4.4
+- Token Revocation Flow : http://tools.ietf.org/html/rfc7009
 
 ## To do
 
