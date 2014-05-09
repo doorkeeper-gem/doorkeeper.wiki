@@ -5,7 +5,7 @@
 Doorkeeper is not an isolated engine anymore. Which means that most of paths and old related engine methods won't work. Here's a list of things that changed:
 
 - `mount Doorkeeper::Engine` won't work. Replace it with `use_doorkeeper` in your `config/routes.rb` file
-- All route paths have changed. If you generated all views of use custom ones you'll have to append `oauth_` to each of them:
+- All route paths have changed. If you generated all views of use custom ones you'll have to prepend `oauth_` to each of them:
 
 ```ruby
 # also applies to prefixes (edit_ and new_)
