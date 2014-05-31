@@ -60,6 +60,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 - [CORS - Cross Origin Resource Sharing](https://github.com/applicake/doorkeeper/wiki/%5BCORS%5D-Cross-Origin-Resource-Sharing)
 - [Rate limit with Redis](https://github.com/applicake/doorkeeper/wiki/Rate-limit-with-Redis)
 - [A Sane Oauth Federation Strategy With Doorkeeper in Ruby](http://www.polyglotprogramminginc.com/a-sane-oauth-federation-strategy-with-doorkeeper-in-ruby/)
+
 ### Flows
 
 - [Authorization Code](https://github.com/applicake/doorkeeper/wiki/Authorization-Code-Flow)
