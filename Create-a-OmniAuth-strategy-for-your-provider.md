@@ -46,6 +46,8 @@ This example was extracted from our live [demo](http://doorkeeper-provider.herok
 If you want to provide your API users an OmniAuth strategy, you'll need this snippet:
 
 ```ruby
+require 'omniauth-oauth2'
+
 module OmniAuth
   module Strategies
     class Doorkeeper < OmniAuth::Strategies::OAuth2
