@@ -2,7 +2,7 @@ Few things you should be aware of when testing controllers protected by doorkeep
 
 ### Valid tokens
 
-in the majority of cases, you'll only need to stub the `doorkeeper_token` method in you controller:
+in the majority of cases, you'll only need to stub the `doorkeeper_token` method in your controller:
 
 ```ruby
 describe Api::V1::ProfilesController do
