@@ -8,15 +8,12 @@ This will copy all the views to `app/views/doorkeeper`
 
 ### Overriding layouts
 
-To use your own layouts you can override the application one or each layout separately:
+To use your own layouts you can override each layout separately:
 
 In `config/application.rb`, add:
 
 ```ruby
 config.to_prepare do
-  # Base layout. Uses app/views/layouts/my_layout.html.erb
-  Doorkeeper::ApplicationController.layout "my_layout"
-
   # Only Applications list
   Doorkeeper::ApplicationsController.layout "my_layout"
 
