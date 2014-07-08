@@ -8,7 +8,7 @@ When the client requests the authorization it specifies in which scope he would 
 
 Doorkeeper scopes have an extra functionality which is the Default Scopes.
 
-Default Scopes are the ones that are selected for authorizations that do not specify which scopes they need. In other words, if the client does not pass `scope` parameter in the authorization URI then these are the scopes that he will get assigned.
+Default Scopes are the ones that are selected for authorizations that do not specify which scopes they need. In other words, if the client does not pass `scope` parameter in the authorization URI then these are the scopes that they will get assigned.
 
 ![Example](https://img.skitch.com/20120526-phw1jp63jn46mt6kdi1wcf6y6p.png)
 
@@ -88,7 +88,7 @@ class ProtectedResourcesController < AppliactionController
 end
 ```
 
-The code above means that for `index` and `show` actions you need an access token with `:public` scope and for `update` and `create` you need access token with `:write` scope. You may also decide that as long as someone has `:write` scope he may as well see the data and use something like this:
+The code above means that for `index` and `show` actions you need an access token with `:public` scope and for `update` and `create` you need access token with `:write` scope. You may also decide that as long as someone has `:write` scope they may as well see the data and use something like this:
 
 ```ruby
 doorkeeper_for :index, :show, :scopes => [:public, :write]
