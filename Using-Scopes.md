@@ -2,7 +2,7 @@
 
 Authorization scopes are a way to determine to what extent the client can use resources located in the provider.
 
-When the client requests the authorization it specifies in which scope he would like to be authorized. This information is then displayed to the user - resource owner - and he can decide whether or not he accepts given application to be able to act in specified scopes.
+When the client requests the authorization it specifies in which scope they would like to be authorized. This information is then displayed to the user - resource owner - and they can decide whether or not they accept the given application to be able to act in specified scopes.
 
 ### Doorkeeper scopes
 
