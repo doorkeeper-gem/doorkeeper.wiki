@@ -6,21 +6,25 @@ The follow example uses the `env` variable to get the authenticated user.
 
 `config/initializers/doorkeeper.rb`
 
-    resource_owner_authenticator
-      @user = env[:clearance].current_user
-       
-      unless @user
-        session[:return_to] = request.fullpath
-        redirect_to(routes.sign_in_url)
-      end
-      
-      @user
-    end
+```ruby
+resource_owner_authenticator
+  @user = env[:clearance].current_user
+   
+  unless @user
+    session[:return_to] = request.fullpath
+    redirect_to(routes.sign_in_url)
+  end
+  
+  @user
+end
+```
 
 `app/views/layouts/doorkeeper.html.erb`
 
-     <html>
-       ...
-         <div id="current_user"><%= @user.username %></div>
-       ...
-     </html>
+```erb
+<html>
+  ...
+  <div id="current_user"><%= @user.username %></div>
+  ...
+</html>
+```
