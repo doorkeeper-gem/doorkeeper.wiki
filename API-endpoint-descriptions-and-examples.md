@@ -295,8 +295,10 @@ Shows details about the token used for authentication
 
 ### curl command
 
+```
 curl -H "Authorization: Bearer 53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc35c2eed4146a17c" \
      localhost:3000/oauth/token/info
+```
 
 ## POST   /oauth/revoke
 
