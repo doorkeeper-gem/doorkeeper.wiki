@@ -290,4 +290,26 @@ Completed 302 Found in 6314ms
 ```
 
 ## GET    /oauth/token/info
-Help needed here.  Not sure what parameters needed to make a successful call.
+
+Shows details about the token used for authentication
+
+### curl command
+
+curl -H "Authorization: Bearer 53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc35c2eed4146a17c" \
+     localhost:3000/oauth/token/info
+
+## POST   /oauth/revoke
+
+Revokes the given token, requires authentication
+
+### curl command
+
+```
+curl -F token=53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc35c2eed4146a17c \
+     -H "Authorization: Bearer 53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc35c2eed4146a17c" \
+     -X POST localhost:3000/oauth/token
+```
+
+### result
+
+Returns 401 if authentication fails, otherwise 200 OK, even if token doesn't exist or has already been revoked.
