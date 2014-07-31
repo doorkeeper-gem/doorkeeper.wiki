@@ -80,7 +80,7 @@ The first argument of `scope` function is the identifier of the scope. Then you 
 In controllers accessed by OAuth users you along with the doorkeeper_for you need to pass an option `:scopes` that specify which access tokens can access that action:
 
 ```ruby
-class ProtectedResourcesController < AppliactionController
+class ProtectedResourcesController < ApplicationController
   doorkeeper_for :index, :show,    :scopes => [:public]
   doorkeeper_for :update, :create, :scopes => [:write]
 
