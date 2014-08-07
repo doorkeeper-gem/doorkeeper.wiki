@@ -12,7 +12,6 @@ More info:
 ## Finding help
 
 - [Stack overflow questions tagged as doorkeeper](http://stackoverflow.com/questions/tagged/doorkeeper)
-- [Google groups forum](https://groups.google.com/forum/?fromgroups#!forum/doorkeeper-gem)
 
 ## See it in action
 
@@ -49,6 +48,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 
 - [Conditionally requiring OAuth token](https://github.com/applicake/doorkeeper/wiki/Conditionally-requiring-OAuth-token)
 - [Using ActionController::Metal with doorkeeper](https://github.com/applicake/doorkeeper/wiki/ActionController::Metal-with-doorkeeper)
+- [Interacting as an OAuth client with Doorkeeper](https://github.com/doorkeeper-gem/doorkeeper/wiki/Interacting-as-an-OAuth-client-with-Doorkeeper)
 - [Using scopes](https://github.com/applicake/doorkeeper/wiki/Using-Scopes)
 
 ### Extending
@@ -80,11 +80,13 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 - [Customizing the response body when unauthorized](https://github.com/applicake/doorkeeper/wiki/Customizing-the-response-body-when-unauthorized)
 - [Enabling Basic authorization for access tokens](https://github.com/applicake/doorkeeper/wiki/Enable-Basic-authorization-for-access-tokens)
 
-
 ### Testing
 
 - [Testing controllers protected with doorkeeper](https://github.com/applicake/doorkeeper/wiki/Testing-protected-controllers)
 - [Testing your provider with OAuth2 gem](https://github.com/applicake/doorkeeper/wiki/Testing-your-provider-with-OAuth2-gem)
+
+
+You can also find [all the wiki pages here](https://github.com/doorkeeper-gem/doorkeeper/wiki/_pages).
 
 ## Some <3!
 
