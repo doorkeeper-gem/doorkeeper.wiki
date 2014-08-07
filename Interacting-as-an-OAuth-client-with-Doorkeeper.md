@@ -1,4 +1,3 @@
-
 You will be interacting with the Doorkeeper-built application (we'll call it "DK" and pretend it lives at `http://dk-app.com/`) using JSON. To that end, you'll want to set the header `Accept: application/json` in all of your API calls. When posting or patching you'll be using that for your `Content-Type:` value, as well. 
 
 When writing applications to interface with DK, you'll need to implement OAuth. 
