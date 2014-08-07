@@ -1,5 +1,8 @@
-## From 0.4.x to 0.5.x
+## Newer versions
 
+Follow latest changes (specially backwards incompatible ones, we follow semantic versioning) in the CHANGELOG: https://github.com/doorkeeper-gem/doorkeeper/blob/master/CHANGELOG.md.
+
+## From 0.4.x to 0.5.x
 ### Rails engine:
 
 Doorkeeper is not an isolated engine anymore. Which means that most of paths and old related engine methods won't work. Here's a list of things that changed:
