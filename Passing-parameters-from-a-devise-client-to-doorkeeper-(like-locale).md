@@ -39,8 +39,7 @@ Parameters: {"client_id"=>"9960df759869ff49a73ef25074d1615bd8829bb6932b2f7201dc5
 Completed 401 Unauthorized in 364ms
 ```
 
-being unauthorized, the devise sign in is called.
-I also modified the Doorkeeper initializer to set the locale...
+Doorkeeper initializer sets the locale. In `config/initializers/doorkeeper.rb`:
 
 ```ruby
 resource_owner_authenticator do |routes|
@@ -49,6 +48,8 @@ resource_owner_authenticator do |routes|
 end
 ```
 
-"Unauthenticated" flash message is localized and the Devise session#new form too.
+Being unauthorized, the devise sign in action is called. "Unauthenticated" flash message is localized and the Devise session#new form too.
 
-Explained by @erwin in https://github.com/doorkeeper-gem/doorkeeper/issues/460#issuecomment-52288859.
+___
+
+Thanks to @erwin for explanation in: https://github.com/doorkeeper-gem/doorkeeper/issues/460#issuecomment-52288859.
