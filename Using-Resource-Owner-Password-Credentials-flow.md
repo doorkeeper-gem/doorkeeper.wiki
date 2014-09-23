@@ -54,9 +54,7 @@ That will make a POST request to the OAuth providers `/oauth/token` endpoint, wi
 {
   "grant_type"    : "password",
   "username"      : "user@example.com",
-  "password"      : "sekret",
-  "client_id"     : "the_client_id",
-  "client_secret" : "the_client_secret"
+  "password"      : "sekret"
 }
 ```
 
