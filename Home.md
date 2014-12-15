@@ -64,7 +64,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 
 ### Flows
 
-- [Authorization Code](https://github.com/applicake/doorkeeper/wiki/Authorization-Code-Flow)
+- [Authorization Code](https://github.com/doorkeeper-gem/doorkeeper/wiki/authorization-flow)
 - [Resource Owner Password Credentials](https://github.com/applicake/doorkeeper/wiki/Using-Resource-Owner-Password-Credentials-flow)
 - [Client Credentials](https://github.com/applicake/doorkeeper/wiki/Client-Credentials-flow)
 
