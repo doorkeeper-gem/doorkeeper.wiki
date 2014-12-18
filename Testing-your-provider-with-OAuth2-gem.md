@@ -32,7 +32,7 @@ client.auth_code.authorize_url(:redirect_uri => redirect_uri)
 
 Go to this url in your browser. You'll see the authorization endpoint. If you click on `Authorize`, you'll see a page with the authorization code in it:
 
-![gpoy](https://www.evernote.com/shard/s57/sh/6194cd58-ec90-4712-89a2-ca94d64aa918/2da49bed7503838fa03866e232a95bc2/res/b2ea7a22-cf97-4709-9a09-8c2e68522cd4/skitch.png)
+![development-auth-code](http://i.imgur.com/UI4yPf8.png)
 
 **NOTE:** You'll see this if you fill in the redirect uri of your client with `urn:ietf:wg:oauth:2.0:oob`. If you used another URL, then you'll get redirected to it with the `code` parameter in the query.
 
