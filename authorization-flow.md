@@ -4,7 +4,7 @@ The first step is to register your client app.
 
 ### Registering the client
 
-Once you have doorkeeper up and running, set up a new client in `/oauth/applications/new`. For testing proposes, you should fill in the redirect URI field with `urn:ietf:wg:oauth:2.0:oob`. This will tell doorkeeper to display the authorization code instead of redirecting to a client application (that you don't have now).
+Once you have doorkeeper up and running, set up a new client in `/oauth/applications/new`. For testing purposes, you should fill in the redirect URI field with `urn:ietf:wg:oauth:2.0:oob`. This will tell doorkeeper to display the authorization code instead of redirecting to a client application (that you don't have now).
 
 You can change this behaviour by changing the `test_redirect_uri` config in the doorkeeper initializer.
 
