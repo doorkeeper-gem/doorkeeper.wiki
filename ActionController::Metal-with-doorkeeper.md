@@ -1,6 +1,23 @@
-**version +0.4.1**
-
 If you're using `ActionController::Metal` for your API and you want to protect it with doorkeeper OAuth, you just need to include a few modules:
+
+**version 2.0.0+**
+
+```ruby
+
+class MetalController < ActionController::Metal
+  include AbstractController::Callbacks
+  include ActionController::Head
+  include Doorkeeper::Rails::Helpers
+
+  before_action :doorkeeper_authorize!
+
+  def index
+    self.response_body = { :ok => true }.to_json
+  end
+end
+```
+
+**version <2.0.0**
 
 ```ruby
 
@@ -24,6 +41,21 @@ Since doorkeeper uses a before filter, you need to include the `AbstractControll
 ### Rocket Pants integration
 
 If you use [rocket pants gem](https://github.com/filtersquad/rocket_pants), you need to include these modules:
+
+**version 2.0.0+**
+
+```ruby
+class MetalController < RocketPants::Base
+  include ActionController::Head
+  include Doorkeeper::Rails::Helpers
+
+  version 1
+
+  before_action :doorkeeper_authorize!
+end
+```
+
+**version <2.0.0**
 
 ```ruby
 class MetalController < RocketPants::Base
