@@ -15,13 +15,6 @@ More info:
 
 ## See it in action
 
-### Clone in Koding
-
-We've created a button to view, edit and preview the code without having to download it.
-
-[![Clone in Koding](http://learn.koding.com/btn/clone_d.png)][koding]
-[koding]: https://koding.com/Teamwork?import=https://github.com/applicake/doorkeeper/archive/master.zip&c=git1
-
 ### Demo app
 
 We've built a simple provider demo using Devise. Check it out [here](https://github.com/applicake/doorkeeper-provider-app).
