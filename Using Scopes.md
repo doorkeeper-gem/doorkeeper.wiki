@@ -94,7 +94,7 @@ The code above means that for `index` and `show` actions you need an access toke
 doorkeeper_for :index, :show, :scopes => [:public, :write]
 ```
 
-which means that as long as the access token has either `:public` or `:write` scope it can access `index` action.
+which means that as long as the access token has either `:public` or `:write` scope it can access `index` and `show` actions.
 
 ## Requesting particular scopes
 
