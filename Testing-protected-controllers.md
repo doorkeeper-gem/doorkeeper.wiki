@@ -22,7 +22,7 @@ describe Api::V1::ProfilesController do
 end
 ```
 
-Stubbing `:accessible? => true` will bypass the doorkeeper filter, since the token is valid. If you prefer to return `false` then the response status will be `401 unauthorized`.
+Stubbing `:acceptable? => true` will bypass the doorkeeper filter, since the token is valid. If you prefer to return `false` then the response status will be `401 unauthorized`.
 
 ### Scopes
 
@@ -42,7 +42,7 @@ end
 # spec/controllers/api/v1/profiles_controller_spec.rb
 describe 'POST #create (with scopes)' do
   let(:token) do
-    stub :accessible? => true, :scopes => [:write]
+    stub :acceptable? => true, :scopes => [:write]
   end
 
   before do
