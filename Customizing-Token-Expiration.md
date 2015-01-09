@@ -22,3 +22,6 @@ end
 
 If you set the option to `nil` the access token will never expire (not recommended)
 
+## Refresh Token
+
+Unlike access grants and access tokens, refresh tokens [do not have](https://github.com/doorkeeper-gem/doorkeeper/issues/360#issuecomment-35384359) a TTL expiration.
