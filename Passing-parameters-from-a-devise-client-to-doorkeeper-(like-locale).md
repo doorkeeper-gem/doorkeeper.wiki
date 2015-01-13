@@ -1,4 +1,4 @@
-To pass the locale paraameter from the client app we use the following devise strategy setup. In `config/initializers/devise.rb`:
+To pass the locale parameter from the client app we use the following devise strategy setup. In `config/initializers/devise.rb`:
 
 ```ruby
 require 'omniauth/strategies/doorkeeper'
