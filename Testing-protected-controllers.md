@@ -31,7 +31,9 @@ If you have an action that requires a specific scope, you will need to stub the 
 ```ruby
 # controllers/api/v1/profiles_controller.rb
 class Api::V1::ProfilesController < ApiController
-  doorkeeper_for :create, :scopes => [:write]
+  before_action :only => [:create] do
+    doorkeeper_authorize! :write
+  end
   # ...
   
   def create
