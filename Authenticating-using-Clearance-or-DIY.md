@@ -7,7 +7,7 @@ The follow example uses the `env` variable to get the authenticated user.
 `config/initializers/doorkeeper.rb`
 
 ```ruby
-resource_owner_authenticator
+resource_owner_authenticator do
   @user = env[:clearance].current_user
    
   unless @user
