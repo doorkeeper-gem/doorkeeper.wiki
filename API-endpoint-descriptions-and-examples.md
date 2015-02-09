@@ -300,17 +300,18 @@ curl -H "Authorization: Bearer 53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc
      localhost:3000/oauth/token/info
 ```
 
-## POST   /oauth/revoke
-
-Revokes the given token, doesn't require authentication
-
-### curl command
-
-```
-curl -F token=53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc35c2eed4146a17c \
-     -X POST localhost:3000/oauth/revoke
-```
-
-### result
+## POST /oauth/revoke
+-
+-Revokes the given token, requires authentication
+-
+-### curl command
+-
+-```
+-curl -F token=53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc35c2eed4146a17c \
+- -H "Authorization: Bearer 53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc35c2eed4146a17c" \
+- -X POST localhost:3000/oauth/token
+-```
+-
+-### result
 
 Always returns 200 OK, even if token doesn't exist or has already been revoked.
