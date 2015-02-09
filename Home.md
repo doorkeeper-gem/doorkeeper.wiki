@@ -19,8 +19,6 @@ More info:
 
 We've built a simple provider demo using Devise. Check it out [here](https://github.com/applicake/doorkeeper-provider-app).
 
-![gpoy](https://img.skitch.com/20120526-qg5txw4wbd6ib5133h8mmtdbcm.png)
-
 ### Screencast @ railscasts.com
 
 ![railscasts](http://railscasts.com/static/episodes/stills/353-oauth-with-doorkeeper.png)
