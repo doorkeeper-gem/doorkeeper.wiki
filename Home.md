@@ -42,7 +42,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 - [Interacting as an OAuth client with Doorkeeper](https://github.com/doorkeeper-gem/doorkeeper/wiki/Interacting-as-an-OAuth-client-with-Doorkeeper)
 - [Passing parameters from a devise client to doorkeeper (like locale)](https://github.com/doorkeeper-gem/doorkeeper/wiki/Passing-parameters-from-a-devise-client-to-doorkeeper-(like-locale))
 - [Using scopes](https://github.com/applicake/doorkeeper/wiki/Using-Scopes)
-- [Using with Grape](https://github.com/doorkeeper-gem/doorkeeper/wiki/Doorkeeper-and-grape)
+- [Using with Grape](https://github.com/doorkeeper-gem/doorkeeper/wiki/Grape-integration)
 
 ### Extending
 
