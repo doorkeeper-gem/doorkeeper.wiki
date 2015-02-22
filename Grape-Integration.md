@@ -1,6 +1,6 @@
-### Use grape to building an auto-documented, secured API
+### Use grape to building an auto-documented API
 
-[Check out the sample app](https://github.com/sethherr/grape-doorkeeper)
+**[Check out the sample app](https://github.com/sethherr/grape-doorkeeper)**
 
 ====
 
