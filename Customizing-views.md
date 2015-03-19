@@ -4,7 +4,9 @@ To customize the views that doorkeeper uses, you have to generate them into your
 rails generate doorkeeper:views
 ```
 
-This will copy all the views to `app/views/doorkeeper`
+This will copy all the views to `app/views/doorkeeper`. 
+
+Doorkeeper looks first for its views in that subfolder, and if not found it will fall back to its default.
 
 ### Overriding layouts
 
