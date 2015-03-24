@@ -11,3 +11,5 @@
 - **swagger ui rails** The [swagger-ui_rails](https://github.com/d4be4st/swagger-ui_rails) gem provides asset pipeline assets for [swagger-ui](https://github.com/swagger-api/swagger-ui) - beautiful, interactive documentation.
 
 - **wine_bouncer** The [wine_bouncer](https://github.com/antek-drzewiecki/wine_bouncer) gem protects grape with Doorkeeper.
+
+- Doorkeeper also comes with [grape helpers](https://github.com/doorkeeper-gem/doorkeeper/wiki/Using-the-grape-helpers)
