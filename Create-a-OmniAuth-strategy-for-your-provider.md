@@ -1,4 +1,4 @@
-To create a strategy for your provider you'll first need a API endpoint that will return the resource owner's credentials. This will be part of your API and you'll have to protect it with doorkeeper:
+To create a strategy for your provider you'll first need an API endpoint that will return the resource owner's credentials. This will be part of your API and you'll have to protect it with doorkeeper:
 
 ``` ruby
 # app/controllers/api/v1/credentials_controller.rb
