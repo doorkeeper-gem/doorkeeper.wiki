@@ -309,7 +309,7 @@ Revokes the given token, requires authentication
 ```
 curl -F token=53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc35c2eed4146a17c \
  -H "Authorization: Bearer 53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc35c2eed4146a17c" \
- -X POST localhost:3000/oauth/token
+ -X POST localhost:3000/oauth/revoke
 ```
 
 ### result
