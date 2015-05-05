@@ -4,7 +4,7 @@ To create a strategy for your provider you'll first need an API endpoint that wi
 # app/controllers/api/v1/credentials_controller.rb
 module Api::V1
   class CredentialsController < ApiController
-    doorkeeper_for :all
+    before_action :doorkeeper_authorize!
     respond_to     :json
 
     def me
