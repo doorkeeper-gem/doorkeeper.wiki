@@ -1,3 +1,5 @@
+NOTE: See this issue in case this implementation is buggy: https://github.com/doorkeeper-gem/doorkeeper/issues/475#issuecomment-107501342.
+
 In this flow, a token is requested in exchange for the resource owner credentials (username and password):
 
 ### Configuration
