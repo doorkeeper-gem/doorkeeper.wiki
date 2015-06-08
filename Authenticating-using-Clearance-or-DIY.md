@@ -12,7 +12,7 @@ resource_owner_authenticator do
    
   unless @user
     session[:return_to] = request.fullpath
-    redirect_to(routes.sign_in_url)
+    redirect_to(sign_in_url)
   end
   
   @user
