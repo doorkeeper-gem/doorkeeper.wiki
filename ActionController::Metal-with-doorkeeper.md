@@ -12,7 +12,7 @@ class MetalController < ActionController::Metal
   before_action :doorkeeper_authorize!
 
   def index
-    self.response_body = { :ok => true }.to_json
+    self.response_body = { ok: true }.to_json
   end
 end
 ```
@@ -29,7 +29,7 @@ class MetalController < ActionController::Metal
   doorkeeper_for :all
 
   def index
-    self.response_body = { :ok => true }.to_json
+    self.response_body = { ok: true }.to_json
   end
 end
 ```
