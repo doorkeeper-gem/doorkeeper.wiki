@@ -98,10 +98,8 @@ When we need to refresh our token, we will craft a `POST` request very similar t
 - `client_id`: The client ID issued in the first step.
 - `client_secret`: The client secret issued in the first step.
 - `redirect_uri`: The callback URI we defined previously.
-<b>
-- `grant_type`: This was `authorization_code` in the initial request, but now it'll be `refresh_token`. 
-- `refresh_token`: The saved refresh token.
-</b>
+- **`grant_type`: This was `authorization_code` in the initial request, but now it'll be `refresh_token`.**
+- **`refresh_token`: The saved refresh token.**
 
 ## Revoking Access
 
