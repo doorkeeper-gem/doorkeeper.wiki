@@ -20,7 +20,7 @@ For Doorkeeper 2.1+, you'll need to add `password` as an acceptable grant type. 
 Doorkeeper.configuration.token_grant_types << "password"
 ```
 
-Newer version of devise doesn't provide the `authenticate!` method anymore, and you can use:
+Newer versions of devise don't provide the `authenticate!` method anymore, and you can use:
 
 ```ruby
 Doorkeeper.configure do
