@@ -20,13 +20,15 @@ For Doorkeeper 2.1+, you'll need to add `password` as an acceptable grant type. 
 Doorkeeper.configuration.token_grant_types << "password"
 ```
 
-Newer version of devise don't provide authenticate! anymore. But you can use something like the following:
+Newer version of devise doesn't provide the `authenticate!` method anymore, and you can use:
 
 ```ruby
 Doorkeeper.configure do
   resource_owner_from_credentials do |routes|
-    u = User.find_for_database_authentication(:email => params[:username])
-    u if u && u.valid_password?(params[:password])
+    user = User.find_for_database_authentication(:email => params[:username])
+    if user && user.valid_for_authentication? { user.valid_password?(params[:password]) }
+      user
+    end
   end
 end
 ```
