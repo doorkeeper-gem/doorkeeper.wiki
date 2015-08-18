@@ -8,7 +8,11 @@ When a user creates an oauth token, the following error is generated:
 ERROR: index row size [NUMBER] exceeds maximum [NUMBER] for index "index_oauth_access_tokens_on_token" HINT: Values larger than [NUMBER]/[NUMBER] of a buffer page cannot be indexed. Consider a function index of an MD5 hash of the value, or use full text indexing. 
 ```
 
+# The Cause
+
 The error seems to occur due to the btree index used on `token`, as [btree indexes can't handle data with more that 2713 bytes](http://dba.stackexchange.com/questions/25138/index-max-row-size-error).
+
+# The Solution
 
 I've resolved this through running the following SQL:
 
