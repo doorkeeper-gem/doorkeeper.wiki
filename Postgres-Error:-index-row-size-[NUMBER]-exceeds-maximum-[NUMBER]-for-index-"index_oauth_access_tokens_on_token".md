@@ -14,7 +14,7 @@ The error seems to occur due to the btree index used on `token`, as [btree index
 
 # The Solution
 
-I've resolved this through running the following SQL:
+I've resolved this through running the following SQL, which uses an MD5 hashing function to create an index which is, to all extents and purposes, unique. There is a small chance of a collision, so I have not created this index as UNIQUE.
 
 ```
 ~/P/D/identity-provider ❯❯❯ psql identity-provider_development;
