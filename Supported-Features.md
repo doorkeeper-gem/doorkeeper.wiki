@@ -10,7 +10,7 @@ Here's the feature list we support from OAuth 2 Spec:
 
 ## To do
 
-- MAC token: http://tools.ietf.org/html/draft-ietf-oauth-v2-http-mac-00
+- MAC token: http://tools.ietf.org/html/draft-ietf-oauth-v2-http-mac-05
 - Extensibility: http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-8
 
 ### Flows
