@@ -178,6 +178,23 @@ Started POST "/oauth/token" for 127.0.0.1 at 2014-02-26 20:06:38 -0500
 Completed 200 OK in 18ms
 ```
 
+### failed response (invalid username, password, or code)
+
+### command output
+```
+{"error":"invalid_grant",
+"error_description":"The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client."}
+```
+
+### server output
+```
+Started POST "/oauth/token" for 127.0.0.1 at 2015-08-24 16:59:31 -0700
+Processing by Doorkeeper::TokensController#create as */*
+  Parameters: {"grant_type"=>"password", "username"=>"grape@swagger.com", "password"=>"[FILTERED]"}
+  User Load (0.1ms)  SELECT  "users".* FROM "users" WHERE "users"."email" = ?  ORDER BY "users"."id" ASC LIMIT 1  [["email", "grape@swagger.com"]]
+Completed 401 Unauthorized in 94ms
+```
+
 ## GET    /oauth/applications
 
 ### curl command
@@ -298,6 +315,39 @@ Shows details about the token used for authentication
 ```
 curl -H "Authorization: Bearer 53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc35c2eed4146a17c" \
      localhost:3000/oauth/token/info
+```
+
+### command output
+```
+{"resource_owner_id":1,
+"scopes":[],
+"expires_in_seconds":7178,
+"application":{"uid":null},
+"created_at":1440460991}
+```
+
+### server output
+```
+Started GET "/oauth/token/info" for 127.0.0.1 at 2015-08-24 17:03:32 -0700
+Processing by Doorkeeper::TokenInfoController#show as */*
+  Doorkeeper::AccessToken Load (0.3ms)  SELECT  "oauth_access_tokens".* FROM "oauth_access_tokens" WHERE "oauth_access_tokens"."token" = ? LIMIT 1  [["token", "bea06cb4f681e04f5a3bbfe699ad1b7e8cb40c2a57f974370da5f537d71509be"]]
+Completed 200 OK in 2ms  
+```
+
+### token not found
+
+### command output
+```
+{"error":"invalid_request",
+"error_description":"The request is missing a required parameter, includes an unsupported parameter value, or is otherwise malformed."}
+```
+
+### server output
+```
+Started GET "/oauth/token/info" for 127.0.0.1 at 2015-08-24 17:06:49 -0700
+Processing by Doorkeeper::TokenInfoController#show as */*
+  Doorkeeper::AccessToken Load (0.1ms)  SELECT  "oauth_access_tokens".* FROM "oauth_access_tokens" WHERE "oauth_access_tokens"."token" = ? LIMIT 1  [["token", "bea06cb4f681e04f5a3bbfe699ad1b7e8cb40c2a57f974371509be"]]
+Completed 401 Unauthorized in 1ms
 ```
 
 ## POST /oauth/revoke
