@@ -38,3 +38,16 @@ Since doorkeeper is an isolated engine, you'll have to prefix `main_app` in all 
   <%= link_to "Sign In", main_app.new_user_session_path %>
 <% end %>
 ```
+
+If you need access to your ApplicationHelper methods, you can include them in `config/application.rb`:
+```ruby
+config.to_prepare do
+
+  # include only the ApplicationHelper module
+  Doorkeeper::ApplicationController.helper ApplicationHelper
+
+  # include all helpers from your application
+  Doorkeeper::ApplicationController.helper YourApp::Application.helpers
+
+end
+```
