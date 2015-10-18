@@ -1,8 +1,8 @@
-### Use grape to building an auto-documented API
+### Use with grape to build an auto-documented API
 
 **[Check out the sample app](https://github.com/sethherr/grape-doorkeeper)**
 
-====
+The sample app is a Rails 4 template with everything necessary to create an autodocumented, secured API in Grape with doorkeeper.
 
 - **[grape](https://github.com/intridea/grape)** a REST-like API micro-framework for Ruby. Makes building APIs easier and faster.
 
@@ -10,6 +10,29 @@
 
 - **swagger ui rails** The [swagger-ui_rails](https://github.com/d4be4st/swagger-ui_rails) gem provides asset pipeline assets for [swagger-ui](https://github.com/swagger-api/swagger-ui) - beautiful, interactive documentation.
 
-- **wine_bouncer** The [wine_bouncer](https://github.com/antek-drzewiecki/wine_bouncer) gem protects grape with Doorkeeper.
+- **wine_bouncer** The [wine_bouncer](https://github.com/antek-drzewiecki/wine_bouncer) gem protects grape with Doorkeeper, documents it in swagger, and permits scoping-based protection.
 
-- Doorkeeper also comes with [grape helpers](https://github.com/doorkeeper-gem/doorkeeper/wiki/Using-the-grape-helpers)
+====
+
+### Using the grape helpers
+
+Doorkeeper also comes with grape helpers for simple authentication, which can be used like this:
+
+```ruby
+require 'doorkeeper/grape/helpers'
+
+module API
+  module V1
+    class Users < Grape::API
+      helpers Doorkeeper::Grape::Helpers
+
+      before do
+        doorkeeper_authorize!
+      end
+
+      ...
+
+    end
+  end
+end
+```
