@@ -30,7 +30,7 @@ module API
         doorkeeper_authorize!
       end
 
-      ...
+      # ...
 
     end
   end
