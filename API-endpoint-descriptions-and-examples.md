@@ -4,8 +4,9 @@ What follows are descriptions, sample usage, outputs, and server outputs for eac
 Provides a page with the authorization code.
 
 ### curl command
-`curl http://localhost:3000/oauth/authorize/fd0847dbb559752d932dd3c1ac34ff98d27b11fe2fea5a864f44740cd7919ad0`
-
+```
+curl http://localhost:3000/oauth/authorize/fd0847dbb559752d932dd3c1ac34ff98d27b11fe2fea5a864f44740cd7919ad0
+```
 ### command output
 HTML page that includes the following content:
 ```
