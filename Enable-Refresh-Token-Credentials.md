@@ -94,6 +94,10 @@ new_token.token
 
 new_token.refresh_token
 # => '3dde18e1532f1d6f256caa89c366cfed3cd5bce68066ac8f1dbb053dbf65b90f'
+
+new_token.expires_at
+# => 1446085207
+
 ```
 
 With this flow, you'll have access to the protected resources until the user revokes access to your application.
