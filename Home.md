@@ -72,6 +72,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 - [Authenticating using Clearance/DIY](https://github.com/applicake/doorkeeper/wiki/Authenticating-using-Clearance-or-DIY)
 - [Customizing the response body when unauthorized](https://github.com/applicake/doorkeeper/wiki/Customizing-the-response-body-when-unauthorized)
 - [Enabling Basic authorization for access tokens](https://github.com/applicake/doorkeeper/wiki/Enable-Basic-authorization-for-access-tokens)
+- [Using PostgreSQL UUIDs as primary keys with Doorkeeper](https://github.com/doorkeeper-gem/doorkeeper/wiki/Using-PostgreSQL-UUIDs-as-primary-keys-with-Doorkeeper)
 
 ### Testing
 
