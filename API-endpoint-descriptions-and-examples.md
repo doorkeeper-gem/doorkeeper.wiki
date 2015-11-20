@@ -58,7 +58,7 @@ Redirected to http://localhost:3000/oauth/authorize/fd0847dbb559752d932dd3c1ac34
 ```
 
 ## DELETE /oauth/authorize
-Help needed here.  Can't say what is going on or what this is supposed to do.
+Revoke OAuth authorization, deletes the access token.
 
 ### curl command
 ```
