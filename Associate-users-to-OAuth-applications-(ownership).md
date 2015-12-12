@@ -26,7 +26,7 @@ Doorkeeper.configure do
 end
 ```
 
-You can optionally set the `confirmation` to true, if you want to require all applications to be related to a owner. Internally it just sets up `presence: true` to ownership validation into the `Application` model.
+You can optionally set the `confirmation` to true, if you want to require all applications to be related to an owner. Internally it just sets up `presence: true` to ownership validation into the `Application` model.
 
 ### Sample application
 
