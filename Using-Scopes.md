@@ -30,7 +30,7 @@ end
 
 ### Translating scopes
 
-To display a better message to the user (instead of just the scope name), it's very recommended that you translate you scopes into a locale file:
+To display a better message to the user (instead of just the scope name), it's very recommended that you translate your scopes into a locale file:
 
 ```yaml
 # config/locales/en.yml
