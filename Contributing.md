@@ -21,4 +21,4 @@ rails=3.2.8 orm=active_record bundle exec rails server
 - Send pull requests **with** topic branches.
 - Don't forget to add your change to the Changelog.
 - No tests, no merge. If you are in trouble finding a way to test, feel free to ask for help on the Pull Request.
-- Doorkeeper suports various ORMs and Rails/Ruby versions. One simple way to run full integration is by using [[travis-ci | http://travis-ci.org/]]. Since Github integrates with Travis, your pull request must be green :-)
+- Doorkeeper supports various ORMs and Rails/Ruby versions. One simple way to run full integration is by using [[travis-ci | http://travis-ci.org/]]. Since Github integrates with Travis, your pull request must be green :-)
