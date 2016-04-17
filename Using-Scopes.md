@@ -55,6 +55,23 @@ class Api::V1::ProductsController < Api::V1::ApiController
 end
 ```
 
+
+### Limiting scopes per Application
+
+A common use case is wanting to limit the scope(s) that your OAuth application can access (for example using your API for both end-users and an Admin Webapp. This can be achieved in Doorkeeper by adding to the `scopes` attribute in a space separated string like so:
+
+```
+Doorkeeper::Application.create!(
+  name: 'Test App',
+  uid: 'c0896b73c91687cf349606978cab3d2d614c8e1d52d5aa298c754e4b0',
+  secret: '303401b3363040a0a747689d2b316c813e1abbe021b29878fc48c432e6861d09c4d',
+  redirect_uri: 'urn:ietf:wg:oauth:2.0:oob',
+  scopes: 'admin mobile'
+)
+```
+
+If the `scopes` field is not populated then the `default_scopes` from the Doorkeeper configuration will be used instead.
+
 ## Usage (versions pre 0.4)
 
 ### Configuration
