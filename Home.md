@@ -54,6 +54,13 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 - [Rate limit with Redis](https://github.com/applicake/doorkeeper/wiki/Rate-limit-with-Redis)
 - [A Sane Oauth Federation Strategy With Doorkeeper in Ruby](http://www.polyglotprogramminginc.com/a-sane-oauth-federation-strategy-with-doorkeeper-in-ruby/)
 
+### Extension projects
+
+- [doorkeeper-i18n](https://github.com/doorkeeper-gem/doorkeeper-i18n) Translation files for doorkeeper
+- [doorkeeper-mongodb](https://github.com/doorkeeper-gem/doorkeeper-mongodb) Mongoid and MongoMapper support for doorkeeper
+- [doorkeeper-grants_assertion](https://github.com/doorkeeper-gem/doorkeeper-grants_assertion) Assertion grant extension for Doorkeeper (born from: https://github.com/doorkeeper-gem/doorkeeper/pull/249)
+- [doorkeeper_scopes_per_flow](https://github.com/aimannajjar/doorkeeper_scopes_per_flow) limit scopes available per flow/grant_type and specify a default one for each flow
+
 ### Flows
 
 - [Authorization Code](https://github.com/doorkeeper-gem/doorkeeper/wiki/authorization-flow)
