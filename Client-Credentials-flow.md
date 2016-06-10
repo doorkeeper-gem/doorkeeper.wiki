@@ -2,6 +2,15 @@ The `Client Credentials` flow is probably the most simple flow of OAuth 2 flows.
 
 One usage of this flow would be retrieving client statistics for example. Since the access token would be connected to the client only, the access token won't have access to private user data for example.
 
+## Enabling the grant flow
+
+In your Doorkeeper configuration initializer, have a line like this:
+
+```ruby
+# add other flows to this array if you want more to be enabled, e.g., %w{authorization_code implicit password}
+grant_flows ['client_credentials']
+```
+
 ## Usage
 
 To get an access token from client credentials flow, you have to do a `post` to `/oauth/token` endpoint:
