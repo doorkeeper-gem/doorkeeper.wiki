@@ -38,6 +38,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 ## How to's
 
 - [Conditionally requiring OAuth token](https://github.com/applicake/doorkeeper/wiki/Conditionally-requiring-OAuth-token)
+- [Using with `protected_attributes` gem](https://github.com/doorkeeper-gem/doorkeeper/wiki/Using-protected_attributes-in-Rails-4)
 - [Using ActionController::Metal with doorkeeper](https://github.com/applicake/doorkeeper/wiki/ActionController::Metal-with-doorkeeper)
 - [Interacting as an OAuth client with Doorkeeper](https://github.com/doorkeeper-gem/doorkeeper/wiki/Interacting-as-an-OAuth-client-with-Doorkeeper)
 - [Passing parameters from a devise client to doorkeeper (like locale)](https://github.com/doorkeeper-gem/doorkeeper/wiki/Passing-parameters-from-a-devise-client-to-doorkeeper-(like-locale))
