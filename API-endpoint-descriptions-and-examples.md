@@ -198,7 +198,7 @@ Completed 401 Unauthorized in 94ms
 
 ## POST   /oauth/revoke
 Post here with client credentials (in basic auth or in params `client_id` and `client_secret`) to revoke an access/refresh token.
-This follows the OAuth 2.0 Token Revocation RFC (RFC 7009).
+This corresponds to the token endpoint, using the OAuth 2.0 Token Revocation RFC (RFC 7009).
 
 ### curl command, token revoke with client credentials in params
 ```
