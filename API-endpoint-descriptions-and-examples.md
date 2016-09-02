@@ -196,6 +196,58 @@ Processing by Doorkeeper::TokensController#create as */*
 Completed 401 Unauthorized in 94ms
 ```
 
+## POST   /oauth/revoke
+Post here with client credentials (in basic auth or in params `client_id` and `client_secret`) to revoke an access/refresh token.
+This corresponds to the token endpoint, the OAuth 2.0 Token Revocation RFC (RFC 7009).
+
+### curl command, token revoke with client credentials in params
+```
+curl -F client_id=9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f \
+-F client_secret=d6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2 \
+-F token=dbaf9757982a9e738f05d249b7b5b4a266b3a139049317c4909f2f263572c781 \
+-X POST http://localhost:3000/oauth/revoke
+```
+### command output
+```
+{}
+```
+### server output
+```
+Started POST "/oauth/revoke" for 127.0.0.1 at 2014-02-26 17:52:28 -0500
+  Processing by Doorkeeper::TokensController#revoke as */*
+  Parameters: {"client_id"=>"9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f", "client_secret"=>"d6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2", "token"=>"dbaf9757982a9e738f05d249b7b5b4a266b3a139049317c4909f2f263572c781"}
+  Doorkeeper::AccessToken Load (0.2ms)  SELECT  "oauth_access_tokens".* FROM "oauth_access_tokens" WHERE "oauth_access_tokens"."token" = $1 LIMIT 1  [["token", "dbaf9757982a9e738f05d249b7b5b4a266b3a139049317c4909f2f263572c781"]]
+  Doorkeeper::Application Load (0.2ms)  SELECT "oauth_applications".* FROM "oauth_applications" WHERE "oauth_applications"."uid" = '9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f' AND "oauth_applications"."secret" = 'd6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2' LIMIT 1
+  SQL (0.2ms)  UPDATE "oauth_access_tokens" SET "revoked_at" = $1 WHERE "oauth_access_tokens"."id" = $2  [["revoked_at", "2016-09-02 17:13:13.677099"], ["id", 41]]
+Completed 200 OK in 5ms
+```
+
+### curl command, token revoke with client credentials in basic auth
+Versions of Doorkeeper at and prior to 0.7.x might also require the client_id and client_secret.
+This API call will invoke the `resource_owner_from_credentials` defined in `config/initializers/doorkeeper.rb`
+to convert the username and password into a user.
+```
+curl -F token=dbaf9757982a9e738f05d249b7b5b4a266b3a139049317c4909f2f263572c781 \
+-u '9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f:d6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2' \
+-X POST http://localhost:3000/oauth/revoke
+```
+
+### command output
+```
+{}
+```
+
+### server output
+```
+Started POST "/oauth/revoke" for 127.0.0.1 at 2014-02-26 17:52:28 -0500
+  Processing by Doorkeeper::TokensController#revoke as */*
+  Parameters: {"token"=>"dbaf9757982a9e738f05d249b7b5b4a266b3a139049317c4909f2f263572c781"}
+  Doorkeeper::AccessToken Load (0.2ms)  SELECT  "oauth_access_tokens".* FROM "oauth_access_tokens" WHERE "oauth_access_tokens"."token" = $1 LIMIT 1  [["token", "dbaf9757982a9e738f05d249b7b5b4a266b3a139049317c4909f2f263572c781"]]
+  Doorkeeper::Application Load (0.2ms)  SELECT "oauth_applications".* FROM "oauth_applications" WHERE "oauth_applications"."uid" = '9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f' AND "oauth_applications"."secret" = 'd6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2' LIMIT 1
+  SQL (0.2ms)  UPDATE "oauth_access_tokens" SET "revoked_at" = $1 WHERE "oauth_access_tokens"."id" = $2  [["revoked_at", "2016-09-02 17:13:13.677099"], ["id", 41]]
+Completed 200 OK in 5ms
+```
+
 ## GET    /oauth/applications
 
 ### curl command
