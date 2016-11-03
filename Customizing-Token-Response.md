@@ -1,4 +1,4 @@
-In some cases you may need to extend OAuth2 token response with some additional data. In order to do that for the `Doorkeeper` gem you need to override `body` method of `Doorkeeper::OAuth::TokenResponse` class. Do it in a separate module, `lib/custom_token_response.rb` for example:
+In some cases you may need to extend OAuth2 token response with some additional data. In order to do that for the `Doorkeeper` gem you need to override `body` method of the `Doorkeeper::OAuth::TokenResponse` class. Define it in a separate module, `lib/custom_token_response.rb` for example:
 
 ```ruby
 module CustomTokenResponse
@@ -17,10 +17,12 @@ end
 Don't forget to add `lib/` directory to the autoload paths if you are using Rails >= 4.
 
 ```ruby
+# config/application.rb
+
 config.autoload_paths << "#{Rails.root}/lib"
 ```
 
-Then include that module in Doorkeeper TokenResponse class by adding the following line to the end of the `config/initializers/doorkeeper.rb` file:
+Then include that module in a Doorkeeper TokenResponse class by adding the following line to the end of the `config/initializers/doorkeeper.rb` file:
 
 ```ruby
 Doorkeeper.configure do
@@ -30,7 +32,7 @@ end
 Doorkeeper::OAuth::TokenResponse.send :prepend, CustomTokenResponse
 ```
 
-And that is all you need! You can try to check it from rails console now:
+And that is all you need! You can try to check it from the rails console now:
 
 ```ruby
 2.3.1 :001 > Doorkeeper::OAuth::TokenResponse.new(Doorkeeper::AccessToken.last).body
