@@ -1,3 +1,24 @@
+# Routes in our system
+
+```
+                              GET    /oauth/authorize/:code(.:format)                   doorkeeper/authorizations#show
+          oauth_authorization GET    /oauth/authorize(.:format)                         doorkeeper/authorizations#new
+                              POST   /oauth/authorize(.:format)                         doorkeeper/authorizations#create
+                              DELETE /oauth/authorize(.:format)                         doorkeeper/authorizations#destroy
+                  oauth_token POST   /oauth/token(.:format)                             doorkeeper/tokens#create
+                 oauth_revoke POST   /oauth/revoke(.:format)                            doorkeeper/tokens#revoke
+           oauth_applications GET    /oauth/applications(.:format)                      doorkeeper/applications#index
+                              POST   /oauth/applications(.:format)                      doorkeeper/applications#create
+            oauth_application GET    /oauth/applications/:id(.:format)                  doorkeeper/applications#show
+                              PATCH  /oauth/applications/:id(.:format)                  doorkeeper/applications#update
+                              PUT    /oauth/applications/:id(.:format)                  doorkeeper/applications#update
+                              DELETE /oauth/applications/:id(.:format)                  doorkeeper/applications#destroy
+```
+
+
+# General description:
+
+
 What follows are descriptions, sample usage, outputs, and server outputs for each of the Doorkeeper API endpoints.
 
 ## GET    /oauth/authorize/:code
