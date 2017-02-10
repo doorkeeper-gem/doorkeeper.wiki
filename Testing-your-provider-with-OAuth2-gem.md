@@ -69,6 +69,14 @@ For testing with RSpec you will need to point Faraday to the current running Rac
 end
 ```
 
+If your doorkeeper routes depend on the domain, you can also set the site option (defaults to `http://www.example.org`):
+
+``` ruby
+@oauth = OAuth2::Client.new('client_id', 'client_secret', site: 'https://login.example.org') do |b|
+   [...]
+end
+```
+
 ### Example using password credentials flow
 
 The following example shows an authentication test for the Resource Owner Password Credentials flow (using steak):
