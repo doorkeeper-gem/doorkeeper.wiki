@@ -17,7 +17,7 @@ This is basically everything you need to do. From now on, your provider will be 
 
 ### Doorkeeper implementation
 
-The gem implements refresh token rotation, which means that every access token refresh request, it will issue a new refresh token. Previous tokens are invalidated (revoked). For refreshed access tokens, the scopes are identical from the previous access token.
+The gem implements refresh token rotation, which means that every access token refresh request, it will issue a new refresh token. Previous tokens are invalidated (revoked) only [once the access token is used](https://github.com/doorkeeper-gem/doorkeeper/pull/769). For refreshed access tokens, the scopes are identical from the previous access token.
 
 ### Flow
 
