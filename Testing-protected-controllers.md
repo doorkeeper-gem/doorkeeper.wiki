@@ -84,6 +84,37 @@ describe Api::V1::CredentialsController do
 end
 ```
 
+### MiniTest::Spec
+
+You can accomplish the same test above with MiniTest (no Rspec) by creating a mock Token and stubbing the `acceptible?` method: 
+
+```ruby
+describe API::V1::ProfilesController do
+  describe 'unauthorized' do
+    it "should return unauthorized" do
+      get :index
+      assert_response :unauthorized
+    end
+  end
+
+  describe 'authorized' do
+    let(:user) { users(:one) }
+    let(:token) { Minitest::Mock.new }
+    setup do
+      token.expect(:acceptable?, true, [Doorkeeper::OAuth::Scopes])
+    end
+
+    it "should return success" do
+      @controller.stub :doorkeeper_token, token do
+        get :index
+        assert_response :success
+      end
+    end
+  end
+end
+
+```
+
 ## More examples
 
 For more examples, check the doorkeeper provider [app on Github here](https://github.com/applicake/doorkeeper-provider-app).
