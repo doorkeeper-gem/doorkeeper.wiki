@@ -60,7 +60,7 @@ Now, we turn that in to get an access token.
 
 ### Getting an Access Token
 
-For this, we will craft a `POST` request to `https://dk-app.com/oauth/token` that presents our various bits and asks for a reusable token. The required parameters are:
+For this, we will craft a `POST` request to `https://dk-app.com/oauth/token` that presents our various bits and asks for a reusable token. The required parameters must be passed as form-urlencoded. The required parameters are:
 
 - `client_id`: The client ID issued in the first step.
 - `client_secret`: The client secret issued in the first step.
