@@ -2,7 +2,8 @@
 
 To enable Basic authorization for access tokens, we will need to configure doorkeeper's ```access_token_methods``` in our doorkeeper initializer.
 
-#####Note: This is the list of methods that will be used, be sure to include any other methods that your application will require.
+##### Note: This is the list of methods that will be used, be sure to include any other methods that your application will require.
+
 ```ruby
 # config/initializers/doorkeeper.rb
 Doorkeeper.configure do
