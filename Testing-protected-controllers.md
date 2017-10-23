@@ -86,7 +86,7 @@ end
 
 ### MiniTest::Spec
 
-You can accomplish the same test above with MiniTest (no Rspec) by creating a mock Token and stubbing the `acceptible?` method: 
+You can accomplish the same test above with MiniTest (no Rspec) by creating a mock Token and stubbing the `acceptable?` method: 
 
 ```ruby
 describe API::V1::ProfilesController do
