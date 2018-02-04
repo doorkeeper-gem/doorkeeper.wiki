@@ -36,13 +36,14 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 
 ## How to's
 
-- [Conditionally requiring OAuth token](https://github.com/applicake/doorkeeper/wiki/Conditionally-requiring-OAuth-token)
 - [Using with `protected_attributes` gem](https://github.com/doorkeeper-gem/doorkeeper/wiki/Using-protected_attributes-in-Rails-4)
 - [Using ActionController::Metal with doorkeeper](https://github.com/applicake/doorkeeper/wiki/ActionController::Metal-with-doorkeeper)
 - [Interacting as an OAuth client with Doorkeeper](https://github.com/doorkeeper-gem/doorkeeper/wiki/Interacting-as-an-OAuth-client-with-Doorkeeper)
 - [Passing parameters from a devise client to doorkeeper (like locale)](https://github.com/doorkeeper-gem/doorkeeper/wiki/Passing-parameters-from-a-devise-client-to-doorkeeper-(like-locale))
 - [Using scopes](https://github.com/applicake/doorkeeper/wiki/Using-Scopes)
 - [Using with Grape](https://github.com/doorkeeper-gem/doorkeeper/wiki/Grape-integration)
+- [Grape + Doorkeeper + Swagger](https://github.com/sethherr/grape-doorkeeper)
+- [Devise Doorkeeper](https://github.com/betterup/devise-doorkeeper)
 
 ### Extending
 
@@ -55,13 +56,16 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 
 ### Extension projects
 
-- [doorkeeper-i18n](https://github.com/doorkeeper-gem/doorkeeper-i18n) Translation files for doorkeeper
-- [doorkeeper-mongodb](https://github.com/doorkeeper-gem/doorkeeper-mongodb) Mongoid and MongoMapper support for doorkeeper
-- [doorkeeper-sequel](https://github.com/nbulaj/doorkeeper-seqeul) Sequel support for doorkeeper
-- [doorkeeper-grants_assertion](https://github.com/doorkeeper-gem/doorkeeper-grants_assertion) Assertion grant extension for Doorkeeper (born from: https://github.com/doorkeeper-gem/doorkeeper/pull/249)
-- [doorkeeper_scopes_per_flow](https://github.com/aimannajjar/doorkeeper_scopes_per_flow) limit scopes available per flow/grant_type and specify a default one for each flow
-- [doorkeeper-openid_connect](https://github.com/doorkeeper-gem/doorkeeper-openid_connect) Implements an OpenID Connect authentication provider on top of Doorkeeper
-- [doorkeeper-couchbase](https://github.com/acaprojects/doorkeeper-couchbase) Couchbase Support for doorkeeper
+- ORMs
+  - [doorkeeper-mongodb](https://github.com/doorkeeper-gem/doorkeeper-mongodb): Mongoid and MongoMapper support for doorkeeper
+  - [doorkeeper-sequel](https://github.com/nbulaj/doorkeeper-seqeul): Sequel support for doorkeeper
+  - [doorkeeper-couchbase](https://github.com/acaprojects/doorkeeper-couchbase): Couchbase Support for doorkeeper
+- Additional
+  - [doorkeeper-jwt](https://github.com/chriswarren/doorkeeper-jwt): Doorkeeper JWT support
+  - [doorkeeper-i18n](https://github.com/doorkeeper-gem/doorkeeper-i18n): Translation files for doorkeeper
+  - [doorkeeper-grants_assertion](https://github.com/doorkeeper-gem/doorkeeper-grants_assertion): Assertion grant extension for Doorkeeper (born from: https://github.com/doorkeeper-gem/doorkeeper/pull/249)
+  - [doorkeeper_scopes_per_flow](https://github.com/aimannajjar/doorkeeper_scopes_per_flow): Limit scopes available per flow/grant_type and specify a default one for each flow
+  - [doorkeeper-openid_connect](https://github.com/doorkeeper-gem/doorkeeper-openid_connect): Implements an OpenID Connect authentication provider on top of Doorkeeper
 
 ### Flows
 
