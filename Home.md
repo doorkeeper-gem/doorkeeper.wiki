@@ -1,8 +1,6 @@
-Welcome to the doorkeeper wiki!
-
 ## About
 
-Doorkeeper is an OAuth 2 provider for Rails. It's built on top of Rails engines. The gem is in active development. So far it **supports all protocol flows**, but we will still have to work on [few missing pieces](https://github.com/applicake/doorkeeper/wiki/Supported-Features).
+`Doorkeeper` is an OAuth 2 provider for [Ruby on Rails](https://github.com/rails/rails) or [Grape](https://github.com/ruby-grape/grape) applications. It's built on top of Rails engines. The gem is in active development. So far it **supports all protocol flows**, but we will still improve the functionality of the gem.
 
 More info:
 
@@ -12,6 +10,7 @@ More info:
 ## Finding help
 
 - [Stack overflow questions tagged as doorkeeper](http://stackoverflow.com/questions/tagged/doorkeeper)
+- [How to's](#how-tos)
 
 ## See it in action
 
@@ -58,6 +57,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 
 - [doorkeeper-i18n](https://github.com/doorkeeper-gem/doorkeeper-i18n) Translation files for doorkeeper
 - [doorkeeper-mongodb](https://github.com/doorkeeper-gem/doorkeeper-mongodb) Mongoid and MongoMapper support for doorkeeper
+- [doorkeeper-sequel](https://github.com/nbulaj/doorkeeper-seqeul) Sequel support for doorkeeper
 - [doorkeeper-grants_assertion](https://github.com/doorkeeper-gem/doorkeeper-grants_assertion) Assertion grant extension for Doorkeeper (born from: https://github.com/doorkeeper-gem/doorkeeper/pull/249)
 - [doorkeeper_scopes_per_flow](https://github.com/aimannajjar/doorkeeper_scopes_per_flow) limit scopes available per flow/grant_type and specify a default one for each flow
 - [doorkeeper-openid_connect](https://github.com/doorkeeper-gem/doorkeeper-openid_connect) Implements an OpenID Connect authentication provider on top of Doorkeeper
@@ -71,15 +71,20 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 
 ### Configuration
 
-- [Customize tokens expiration](https://github.com/applicake/doorkeeper/wiki/Customizing-Token-Expiration)
+**NOTE**: Something may be changed in new versions of the gem, so first read the main documentation or NEWS.md for additional info.
+
+- Customization:
+  - [Customize tokens expiration](https://github.com/applicake/doorkeeper/wiki/Customizing-Token-Expiration)
+  - [Customizing token response](https://github.com/doorkeeper-gem/doorkeeper/wiki/Customizing-Token-Response)
+  - [Customizing token error response](https://github.com/doorkeeper-gem/doorkeeper/wiki/Customizing-token-error-response)
+  - [Customizing the response body when unauthorized](https://github.com/applicake/doorkeeper/wiki/Customizing-the-response-body-when-unauthorized)
+  - [Customizing views](https://github.com/applicake/doorkeeper/wiki/Customizing-views)
+  - [Customizing routes](https://github.com/applicake/doorkeeper/wiki/Customizing-routes)
 - [Enable refresh token credentials](https://github.com/applicake/doorkeeper/wiki/Enable-Refresh-Token-Credentials)
 - [Using scopes](https://github.com/applicake/doorkeeper/wiki/Using-Scopes)
-- [Customizing Views](https://github.com/applicake/doorkeeper/wiki/Customizing-views)
-- [Customizing Routes](https://github.com/applicake/doorkeeper/wiki/Customizing-routes)
 - [Skipping Application Authorization](https://github.com/applicake/doorkeeper/wiki/Skipping-application-authorization)
 - [Changing how clients are authenticated](https://github.com/applicake/doorkeeper/wiki/Changing-how-clients-are-authenticated)
 - [Authenticating using Clearance/DIY](https://github.com/applicake/doorkeeper/wiki/Authenticating-using-Clearance-or-DIY)
-- [Customizing the response body when unauthorized](https://github.com/applicake/doorkeeper/wiki/Customizing-the-response-body-when-unauthorized)
 - [Enabling Basic authorization for access tokens](https://github.com/applicake/doorkeeper/wiki/Enable-Basic-authorization-for-access-tokens)
 - [Using PostgreSQL UUIDs as primary keys with Doorkeeper](https://github.com/doorkeeper-gem/doorkeeper/wiki/Using-PostgreSQL-UUIDs-as-primary-keys-with-Doorkeeper)
 
