@@ -1,23 +1,3 @@
-# Version < 0.5
-
-Doorkeeper versions prior to `0.5` don't provide customization. You're only able to mount all routes into your application routes:
-
-``` ruby
-Rails.application.routes.draw do
-  mount Doorkeeper::Engine => "/oauth"
-  # your routes
-end
-```
-
-This will mount the following routes:
-
-    GET       /oauth/authorize
-    POST      /oauth/authorize
-    DELETE    /oauth/authorize
-    POST      /oauth/token
-    resources /oauth/applications
-
-
 # Version >= 0.5
 
 Doorkeeper routes accept a few customization options for generating routes in your application:
@@ -40,6 +20,25 @@ DELETE    /oauth/authorize
 POST      /oauth/token
 resources /oauth/applications
 ```
+
+# Version < 0.5
+
+Doorkeeper versions prior to `0.5` don't provide customization. You're only able to mount all routes into your application routes:
+
+``` ruby
+Rails.application.routes.draw do
+  mount Doorkeeper::Engine => "/oauth"
+  # your routes
+end
+```
+
+This will mount the following routes:
+
+    GET       /oauth/authorize
+    POST      /oauth/authorize
+    DELETE    /oauth/authorize
+    POST      /oauth/token
+    resources /oauth/applications
 
 ## Changing controllers
 
