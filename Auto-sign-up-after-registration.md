@@ -1,15 +1,22 @@
 ## Auto Sign Up after registration
 
 ```ruby
-# config/doorkeeper
-resource_owner_authenticator do
-  user = # ... the_code_that_finds_user, varies from app to app, warden.user works if you do Devise
-  if user
-    user
-  else
-    redirect_to(login_or_register_path(after_login_path: request.full_path)
+# config/initializers/doorkeeper.rb
+
+Doorkeeper.configure do
+  # ...
+
+  resource_owner_authenticator do
+    user = # ... the_code_that_finds_user, varies from app to app, warden.user works if you do Devise
+    if user
+      user
+    else
+      redirect_to(login_or_register_path(after_login_path: request.full_path)
+    end
   end
 end
+
+# ----
 
 # in login controller
 def login
