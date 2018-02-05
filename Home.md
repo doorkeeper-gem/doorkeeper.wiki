@@ -40,6 +40,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 - [Using ActionController::Metal with doorkeeper](https://github.com/applicake/doorkeeper/wiki/ActionController::Metal-with-doorkeeper)
 - [Interacting as an OAuth client with Doorkeeper](https://github.com/doorkeeper-gem/doorkeeper/wiki/Interacting-as-an-OAuth-client-with-Doorkeeper)
 - [Passing parameters from a devise client to doorkeeper (like locale)](https://github.com/doorkeeper-gem/doorkeeper/wiki/Passing-parameters-from-a-devise-client-to-doorkeeper-(like-locale))
+- [Auto Sign Up after registration](https://github.com/doorkeeper-gem/doorkeeper/wiki/Auto-sign-up-after-registration)
 - [Using scopes](https://github.com/applicake/doorkeeper/wiki/Using-Scopes)
 - [Using with Grape](https://github.com/doorkeeper-gem/doorkeeper/wiki/Grape-integration)
 - [Grape + Doorkeeper + Swagger](https://github.com/sethherr/grape-doorkeeper)
