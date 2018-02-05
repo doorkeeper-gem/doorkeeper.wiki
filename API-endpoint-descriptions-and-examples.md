@@ -7,6 +7,7 @@
                               DELETE /oauth/authorize(.:format)                         doorkeeper/authorizations#destroy
                   oauth_token POST   /oauth/token(.:format)                             doorkeeper/tokens#create
                  oauth_revoke POST   /oauth/revoke(.:format)                            doorkeeper/tokens#revoke
+             oauth_introspect POST   /oauth/introspect(.:format)                        doorkeeper/tokens#introspect
            oauth_applications GET    /oauth/applications(.:format)                      doorkeeper/applications#index
                               POST   /oauth/applications(.:format)                      doorkeeper/applications#create
             oauth_application GET    /oauth/applications/:id(.:format)                  doorkeeper/applications#show
@@ -268,6 +269,17 @@ Started POST "/oauth/revoke" for 127.0.0.1 at 2014-02-26 17:52:28 -0500
   SQL (0.2ms)  UPDATE "oauth_access_tokens" SET "revoked_at" = $1 WHERE "oauth_access_tokens"."id" = $2  [["revoked_at", "2016-09-02 17:13:13.677099"], ["id", 41]]
 Completed 200 OK in 5ms
 ```
+
+## POST   /oauth/introspect
+Post here with client credentials (in basic auth or in params `client_id` and `client_secret`) or with Bearer token to introspect an access/refresh token.
+This corresponds to the token endpoint, using the RFC7662 - OAuth 2.0 Token Introspection.
+
+### curl command, token revoke with client credentials in params
+```
+curl -F client_id=9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f \
+-F client_secret=d6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2 \
+-F token=dbaf9757982a9e738f05d249b7b5b4a266b3a139049317c4909f2f263572c781 \
+-X POST http://localhost:3000/oauth/introspect```
 
 ## GET    /oauth/applications
 
