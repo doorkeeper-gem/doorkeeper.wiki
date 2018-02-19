@@ -16,9 +16,13 @@ To request the authorization token, you should visit the `/oauth/authorize` endp
 http://localhost:3000/oauth/authorize?client_id=YOUR_CLIENT_ID&redirect_uri=urn:ietf:wg:oauth:2.0:oob&response_type=code
 ```
 
-Once you are there, you should sign in and click on `Authorize`. You'll see this page:
+Once you are there, you should sign in and click on `Authorize`:
 
-![gpoy](https://www.evernote.com/shard/s57/sh/6194cd58-ec90-4712-89a2-ca94d64aa918/2da49bed7503838fa03866e232a95bc2/res/b2ea7a22-cf97-4709-9a09-8c2e68522cd4/skitch.png)
+![Authorize](https://i.imgur.com/myAui9a.png)
+
+You'll see this page:
+
+![Access grant](https://i.imgur.com/xO8eNez.png)
 
 ### Requesting the access token
 
