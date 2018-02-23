@@ -41,7 +41,7 @@ Doorkeeper.configure do
     request.params[:user] = {:email => request.params[:username], :password => request.params[:password]}
     request.env["warden"].logout(:user)
     request.env["devise.allow_params_authentication"] = true
-    request.env["warden"].authenticate!(:scope => :user)
+    request.env["warden"].authenticate!(:scope => :user, :store => false)
   end
 end
 ```
