@@ -279,7 +279,8 @@ This corresponds to the token endpoint, using the RFC7662 - OAuth 2.0 Token Intr
 curl -F client_id=9b36d8c0db59eff5038aea7a417d73e69aea75b41aac771816d2ef1b3109cc2f \
 -F client_secret=d6ea27703957b69939b8104ed4524595e210cd2e79af587744a7eb6e58f5b3d2 \
 -F token=dbaf9757982a9e738f05d249b7b5b4a266b3a139049317c4909f2f263572c781 \
--X POST http://localhost:3000/oauth/introspect```
+-X POST http://localhost:3000/oauth/introspect
+```
 
 ## GET    /oauth/applications
 
