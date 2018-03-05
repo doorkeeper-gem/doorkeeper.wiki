@@ -10,7 +10,7 @@ Doorkeeper scopes have an extra functionality which is the Default Scopes.
 
 Default Scopes are the ones that are selected for authorizations that do not specify which scopes they need. In other words, if the client does not pass `scope` parameter in the authorization URI then these are the scopes that they will get assigned.
 
-![Example](https://img.skitch.com/20120526-phw1jp63jn46mt6kdi1wcf6y6p.png)
+**Note:** In this situation the issued token will have an empty `scopes` attribute as well, so if you then add another default scope at a later date, previously issued tokens will automatically grant access to this scope as well. If you want to avoid this you can invalidate these tokens by deleting them from your database.
 
 ## Usage (versions +0.4)
 
