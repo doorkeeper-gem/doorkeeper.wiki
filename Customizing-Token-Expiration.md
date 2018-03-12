@@ -22,7 +22,7 @@ end
 
 If you set the option to `nil` the access token will never expire (not recommended)
 
-If you need custom expiration time based you can use `custom_access_token_expires_in` configuration option:
+If you need custom expiration time you can use `custom_access_token_expires_in` configuration option:
 
 ``` ruby
 Doorkeeper.configure do
