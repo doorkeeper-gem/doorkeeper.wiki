@@ -22,6 +22,34 @@ end
 
 If you set the option to `nil` the access token will never expire (not recommended)
 
+If you need custom expiration time based you can use `custom_access_token_expires_in` configuration option:
+
+``` ruby
+Doorkeeper.configure do
+  # ...
+
+  custom_access_token_expires_in do |app|
+     condition ? 2.hours.to_i : 15.minutes.to_i
+  end
+end
+```
+
+Starting from Doorkeeper 5.0 ([pull/1049](https://github.com/doorkeeper-gem/doorkeeper/pull/1049)) you can access grant type when generating custom token TTL:
+
+``` ruby
+Doorkeeper.configure do
+  # ...
+
+  custom_access_token_expires_in do |app, grant|
+     if grant == Doorkeeper::OAuth::CLIENT_CREDENTIALS # see Doorkeeper::OAuth::GRANT_TYPES for other types
+       2.hours.to_i
+     else 
+       15.minutes.to_i
+     end
+  end
+end
+```
+
 ## Refresh Token
 
 Unlike access grants and access tokens, refresh tokens [do not have](https://github.com/doorkeeper-gem/doorkeeper/issues/360#issuecomment-35384359) a TTL expiration.
