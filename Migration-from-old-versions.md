@@ -2,6 +2,15 @@
 
 Follow latest changes (specially backwards incompatible ones, we follow semantic versioning) in the NEWS: https://github.com/doorkeeper-gem/doorkeeper/blob/master/NEWS.md.
 
+## From 4.x to 5.x
+### Database changes:
+
+- `Doorkeeper::Application` now has a new boolean column named `confidential` that is `true` by default and has `NOT NULL CONSTRAINT`. This column is required to allow creating Public & Private Clients as mentioned in Section 8.5 of draft-ietf-oauth-native-apps-12 of OAuth 2 RFC. If you are migrating from the Doorkeeper <= 5.0, then you can easily add this column by generating proper migration file using the following command: `rails g doorkeeper:confidential_applications`
+
+### API changes:
+
+- `Doorkeeper#configured?`, `Doorkeeper#database_installed?`, and `Doorkeeper#installed?` methods was removed, so any Doorkeeper ORM extension don't need to support this methods starting from 5.0.
+
 ## From 0.4.x to 0.5.x
 ### Rails engine:
 
