@@ -12,9 +12,15 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 - `Doorkeeper#configured?`, `Doorkeeper#database_installed?`, and `Doorkeeper#installed?` methods was removed, so any Doorkeeper ORM extension don't need to support this methods starting from 5.0.
 
 ## From 1.x to 2.x
+### Database changes
+
+- Added `scopes` column to applications. Add it with `rails generate doorkeeper:application_scopes` generator.
+
 ### API changes:
 
 - `doorkeeper_for` DSL was changed to `before_action :dorkeeper_authorize!`.
+- `test_redirect_uri` option renamed to `native_redirect_uri`.
+- `mount Doorkeeper::Engine` now replaced to `use_doorkeeper` routes helper.
 
 ## From 0.4.x to 0.5.x
 ### Rails engine:
