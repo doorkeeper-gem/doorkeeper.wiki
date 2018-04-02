@@ -11,6 +11,11 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 
 - `Doorkeeper#configured?`, `Doorkeeper#database_installed?`, and `Doorkeeper#installed?` methods was removed, so any Doorkeeper ORM extension don't need to support this methods starting from 5.0.
 
+## From 1.x to 2.x
+### API changes:
+
+- `doorkeeper_for` DSL was changed to `before_action :dorkeeper_authorize!`.
+
 ## From 0.4.x to 0.5.x
 ### Rails engine:
 
