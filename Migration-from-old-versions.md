@@ -11,6 +11,12 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 
 - `Doorkeeper#configured?`, `Doorkeeper#database_installed?`, and `Doorkeeper#installed?` methods was removed, so any Doorkeeper ORM extension don't need to support this methods starting from 5.0.
 
+## From 2.x to 3.x
+### API changes:
+
+- MongoDB adapter extracted to it's own extension.
+- `doorkeeper_unauthorized_render_options(error:)` and `doorkeeper_forbidden_render_options(error:)` now accept `error` keyword argument.
+
 ## From 1.x to 2.x
 ### Database changes
 
