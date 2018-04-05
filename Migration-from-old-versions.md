@@ -15,6 +15,11 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 
 - Bootstrap CSS was updated from 3.x to 4.0
 
+## From 4.x to 4.3.x
+### API changes:
+
+- FactoryGirl changed to FactoryBot.
+
 ## From 2.x to 3.x
 ### API changes:
 
