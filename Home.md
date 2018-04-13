@@ -45,6 +45,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 - [Using with Grape](https://github.com/doorkeeper-gem/doorkeeper/wiki/Grape-integration)
 - [Grape + Doorkeeper + Swagger](https://github.com/sethherr/grape-doorkeeper)
 - [Devise Doorkeeper](https://github.com/betterup/devise-doorkeeper)
+- [Doorkeeper and ActionCable](https://github.com/doorkeeper-gem/doorkeeper/wiki/Doorkeeper-and-ActionCable)
 
 ### Extending
 
