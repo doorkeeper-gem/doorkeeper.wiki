@@ -14,31 +14,49 @@ end
 generates:
 
 ```
+GET       /oauth/authorize/native?code
 GET       /oauth/authorize
 POST      /oauth/authorize
 DELETE    /oauth/authorize
 POST      /oauth/token
+POST      /oauth/revoke
+POST      /oauth/introspect
 resources /oauth/applications
+GET       /oauth/authorized_applications
+DELETE    /oauth/authorized_applications/:id
+GET       /oauth/token/info
 ```
 
-# Version < 0.5
+Also you can do some extra customization:
 
-Doorkeeper versions prior to `0.5` don't provide customization. You're only able to mount all routes into your application routes:
-
-``` ruby
+```ruby
 Rails.application.routes.draw do
-  mount Doorkeeper::Engine => "/oauth"
-  # your routes
+  # Change 'oauth' scope to custom one
+  use_doorkeeper scope: 'scope'
+
+  # Place routes under additional scope
+  scope 'auth' do
+    use_doorkeeper scope: 'endpoint' do
+      # Customize controllers
+      controllers authorizations: 'custom_authorizations',
+                  tokens: 'custom_authorizations',
+                  applications: 'custom_authorizations',
+                  token_info: 'custom_authorizations'
+
+      as authorizations: 'custom_auth',
+         tokens: 'custom_token',
+         token_info: 'custom_token_info'
+    end
+  end
+
+  # Skip some controllers
+  use_doorkeeper do
+    skip_controllers :tokens, :applications, :token_info
+  end
 end
 ```
 
-This will mount the following routes:
-
-    GET       /oauth/authorize
-    POST      /oauth/authorize
-    DELETE    /oauth/authorize
-    POST      /oauth/token
-    resources /oauth/applications
+See additional info below:
 
 ## Changing controllers
 
@@ -130,4 +148,24 @@ POST      /oauth2/authorize
 DELETE    /oauth2/authorize
 POST      /oauth2/token
 resources /oauth2/applications
+# ...
 ```
+
+# Version < 0.5
+
+Doorkeeper versions prior to `0.5` don't provide customization. You're only able to mount all routes into your application routes:
+
+``` ruby
+Rails.application.routes.draw do
+  mount Doorkeeper::Engine => "/oauth"
+  # your routes
+end
+```
+
+This will mount the following routes:
+
+    GET       /oauth/authorize
+    POST      /oauth/authorize
+    DELETE    /oauth/authorize
+    POST      /oauth/token
+    resources /oauth/applications
