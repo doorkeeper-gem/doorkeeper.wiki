@@ -1,4 +1,6 @@
-Doorkeeper + ActionCable integration (get current user from Doorkeeper OAuth2 Access Token in websocket / ActionCable):
+Doorkeeper + ActionCable integration (get current user from Doorkeeper OAuth2 Access Token in websocket / ActionCable).
+
+You need to store access token somewhere on a frontend app (local storage or any else strategy) and then send it with WS requests:
 
 ```ruby
 module ApplicationCable
