@@ -12,7 +12,7 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 - `Doorkeeper#configured?`, `Doorkeeper#database_installed?`, and `Doorkeeper#installed?` methods was removed, so any Doorkeeper ORM extension don't need to support this methods starting from 5.0.
 - Many memoized and other instance variables (like `@token` in `doorkeeper_token` method for `Doorkeeper::Helpers::Controller`) were renamed during refactoring, so if you are using them — just don't do it and call original methods (helpers, etc) in order to get the required value.
 - Test suite now has refactored infrastructure: `spec_helper_integration` now renamed to industry-standard `spec_helper`.
-- `custom_access_token_expires_in` option now provides `Doorkeeper::OAuth::Authorization::Context` object (`|context|`) instead of raw params (`|client, grant_type, scopes|`). Context object has all this variables and you can access them in the block.
+- `custom_access_token_expires_in` option now provides `Doorkeeper::OAuth::Authorization::Context` object (`|context|`) instead of raw params (`|client, grant_type, scopes|`). Context object has all this variables and you can access them in the block (like `context.grant_type` or `context.client`).
 
 ### Other changes:
 
