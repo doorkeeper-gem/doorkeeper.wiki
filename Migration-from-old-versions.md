@@ -1,3 +1,8 @@
+The intent of this document is to make migration of breaking changes as easy as possible.
+Please note that not all breaking changes might be included here.
+Please check the [NEWS.md](https://github.com/doorkeeper-gem/doorkeeper/blob/master/NEWS.md)
+for a full list of changes before finalizing the upgrade process.
+
 ## Newer versions
 
 Follow latest changes (specially backwards incompatible ones, we follow semantic versioning) in the NEWS: https://github.com/doorkeeper-gem/doorkeeper/blob/master/NEWS.md.
