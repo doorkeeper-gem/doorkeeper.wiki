@@ -80,7 +80,7 @@ Redirected to http://localhost:3000/oauth/authorize/fd0847dbb559752d932dd3c1ac34
 ```
 
 ## DELETE /oauth/authorize
-Revoke OAuth authorization, deletes the access token.
+Denies authorization request (like Cancel button). Redirects back to the requester with `Access Denied` message and URL parameter.
 
 ### curl command
 ```
