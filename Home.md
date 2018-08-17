@@ -60,7 +60,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 
 - ORMs
   - [doorkeeper-mongodb](https://github.com/doorkeeper-gem/doorkeeper-mongodb): Mongoid and MongoMapper support for doorkeeper
-  - [doorkeeper-sequel](https://github.com/nbulaj/doorkeeper-seqeul): Sequel support for doorkeeper
+  - [doorkeeper-sequel](https://github.com/nbulaj/doorkeeper-sequel): Sequel support for doorkeeper
   - [doorkeeper-couchbase](https://github.com/acaprojects/doorkeeper-couchbase): Couchbase Support for doorkeeper
 - Additional
   - [doorkeeper-jwt](https://github.com/chriswarren/doorkeeper-jwt): Doorkeeper JWT support
