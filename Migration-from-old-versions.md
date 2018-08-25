@@ -1,7 +1,4 @@
-The intent of this document is to make migration of breaking changes as easy as possible.
-Please note that not all breaking changes might be included here.
-Please check the [NEWS.md](https://github.com/doorkeeper-gem/doorkeeper/blob/master/NEWS.md)
-for a full list of changes before finalizing the upgrade process.
+The intent of this document is to make migration of breaking changes as easy as possible. Please note that all breaking changes may not be included here. Please check the [NEWS.md](https://github.com/doorkeeper-gem/doorkeeper/blob/master/NEWS.md) for a full list of changes before finalizing the upgrade process.
 
 ## Newer versions
 
@@ -10,19 +7,19 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 ## From 4.x to 5.x
 ### Database changes:
 
-- `Doorkeeper::Application` now has a new boolean column named `confidential` that is `true` by default and has `NOT NULL CONSTRAINT`. This column is required to allow creating Public & Private Clients as mentioned in Section 8.5 of draft-ietf-oauth-native-apps-12 of OAuth 2 RFC. If you are migrating from the Doorkeeper <= 5.0, then you can easily add this column by generating proper migration file using the following command: `rails g doorkeeper:confidential_applications`
+- `Doorkeeper::Application` now has a new boolean column named `confidential` that is `true` by default and has `NOT NULL CONSTRAINT`. This column is required to allow creating Public & Private Clients as mentioned in Section 8.5 of draft-ietf-oauth-native-apps-12 of OAuth 2 RFC. If you are migrating from Doorkeeper <= 5.0, then you can easily add this column by generating a proper migration file using the following command: `rails g doorkeeper:confidential_applications`.
 
 ### API changes:
 
-- `Doorkeeper#configured?`, `Doorkeeper#database_installed?`, and `Doorkeeper#installed?` methods was removed, so any Doorkeeper ORM extension don't need to support this methods starting from 5.0.
-- Many memoized and other instance variables (like `@token` in `doorkeeper_token` method for `Doorkeeper::Helpers::Controller`) were renamed during refactoring, so if you are using them — just don't do it and call original methods (helpers, etc) in order to get the required value.
-- Test suite now has refactored infrastructure: `spec_helper_integration` now renamed to industry-standard `spec_helper`.
-- `custom_access_token_expires_in` option now provides `Doorkeeper::OAuth::Authorization::Context` object (`|context|`) instead of raw params (`|client, grant_type, scopes|`). Context object has all this variables and you can access them in the block (like `context.grant_type` or `context.client`).
-- `admin_authenticator` block now returns 403 Forbidden response by default if developer didn't declared another behavior explicitly.
+- `Doorkeeper#configured?`, `Doorkeeper#database_installed?`, and `Doorkeeper#installed?` methods were removed, so any Doorkeeper ORM extension doesn't need to support these methods starting from 5.0.
+- Many memoized and other instance variables (like `@token` in `doorkeeper_token` method for `Doorkeeper::Helpers::Controller`) were renamed during refactoring, so if you are using them — just don't do it and call the original methods (helpers, etc) in order to get the required value.
+- Test suite now has a refactored infrastructure: `spec_helper_integration` now renamed to industry-standard `spec_helper`.
+- `custom_access_token_expires_in` option now provides a `Doorkeeper::OAuth::Authorization::Context` object (`|context|`) instead of raw params (`|client, grant_type, scopes|`). The context object has all these variables and you can access them in the block (like `context.grant_type` or `context.client`).
+- `admin_authenticator` block now returns "403 Forbidden" response by default if developer didn't declare another behavior explicitly.
 
 ### Other changes:
 
-- Bootstrap CSS was updated from 3.x to 4.0
+- Bootstrap CSS was updated from 3.x to 4.0.
 
 ## From 4.x to 4.3.x
 ### API changes:
@@ -32,11 +29,11 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 ## From 2.x to 3.x
 ### API changes:
 
-- MongoDB adapter extracted to it's own extension.
+- MongoDB adapter extracted to its own extension.
 - `doorkeeper_unauthorized_render_options(error:)` and `doorkeeper_forbidden_render_options(error:)` now accept `error` keyword argument.
 
 ## From 1.x to 2.x
-### Database changes
+### Database changes:
 
 - Added `scopes` column to applications. Add it with `rails generate doorkeeper:application_scopes` generator.
 
@@ -44,15 +41,15 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 
 - `doorkeeper_for` DSL was changed to `before_action :dorkeeper_authorize!`.
 - `test_redirect_uri` option renamed to `native_redirect_uri`.
-- `mount Doorkeeper::Engine` now replaced to `use_doorkeeper` routes helper.
+- `mount Doorkeeper::Engine` now replaced with `use_doorkeeper` routes helper.
 
 ## From 0.4.x to 0.5.x
 ### Rails engine:
 
-Doorkeeper is not an isolated engine anymore. Which means that most of paths and old related engine methods won't work. Here's a list of things that changed:
+Doorkeeper is not an isolated engine anymore. Which means that most of the paths and old related engine methods won't work. Here's a list of things that changed:
 
-- `mount Doorkeeper::Engine` won't work. Replace it with `use_doorkeeper` in your `config/routes.rb` file
-- All route paths have changed. If you generated all views of use custom ones you'll have to prepend `oauth_` to each of them:
+- `mount Doorkeeper::Engine` won't work. Replace it with `use_doorkeeper` in your `config/routes.rb` file.
+- All route paths have changed. If you generated all views, or use custom ones, you'll have to prepend `oauth_` to each of them:
 
 ```ruby
 # also applies to prefixes (edit_ and new_)
@@ -71,17 +68,15 @@ authorization_code_expires_in 10.minutes
 ```
 
 ## From 0.3.x to 0.4.x
-
 ### Database changes:
 
-The column `resource_owner_id` accepts null values, since we now support Client Credentials flow.
+The column `resource_owner_id` accepts null values, since we now support the Client Credentials flow.
 
 ```ruby
 change_column :oauth_access_tokens, :resource_owner_id, :integer, :null => true
 ```
 
 ### API changes:
-
 #### Scopes
 
 Two things were changed in scopes
@@ -95,7 +90,7 @@ Doorkeeper.configure do
 end
 ```
 
-- You have to translate your scopes into a your application's locale file.
+- You have to translate your scopes in your application's locale file(s).
 
 ```yaml
 en:
@@ -106,12 +101,11 @@ en:
 ```
 
 ## From 0.2.x to 0.3.x
-
 ### Database changes:
 
 Add indexes to database:
 
-```ruby 
+```ruby
 class UpgradeToVersion03 < ActiveRecord::Migration
   def change
     add_index :oauth_applications, :uid, :unique => true
@@ -124,11 +118,10 @@ end
 ```
 
 ## From 0.1.x to 0.2.x
-
 ### API changes:
 
-- `doorkeeper_for` does not accept `:all` option anymore
-- `doorkeeper_for` only accepts `:except` option when `:all` was specified
+- `doorkeeper_for` does not accept the `:all` option anymore.
+- `doorkeeper_for` only accepts `:except` option when `:all` was specified.
 
 ### Database changes:
 
@@ -137,7 +130,7 @@ class UpgradeToVersion02 < ActiveRecord::Migration
   def change
     add_column :oauth_access_grants, :scopes, :string
 
-    # If you are upgrading from version 0.1.0, uncomment the line below
+    # If you are upgrading from version 0.1.0, uncomment the line below.
     # add_column :oauth_access_grants, :revoked_at, :datetime
 
     add_column    :oauth_access_tokens, :refresh_token, :string
