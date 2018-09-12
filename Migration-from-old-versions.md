@@ -25,7 +25,7 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 
 ## From 4.x to 4.4.x
 ### API changes:
-* **[IMPORTANT]**: 4.4.x release includes backport security fix from 5.x for token revocation when using public clients, so starting from this version all the applications (clients) are considered as private by default. You need to manually change `confidential` column to `false` if you are using public clients, in other case your mobile (or other) applications will not be able to authorize. See [#1142](https://github.com/doorkeeper-gem/doorkeeper/issues/1142) for more details.
+* **[IMPORTANT]**: 4.4.x release includes backport security fix from 5.x for token revocation when using public clients, so starting from this version all the applications (clients) are considered as private by default. You need to manually change `confidential` column to `false` if you are using public clients, otherwise your mobile (or other) applications will not be able to authorize. See [#1142](https://github.com/doorkeeper-gem/doorkeeper/issues/1142) for more details.
 
 ## From 4.x to 4.3.x
 ### API changes:
