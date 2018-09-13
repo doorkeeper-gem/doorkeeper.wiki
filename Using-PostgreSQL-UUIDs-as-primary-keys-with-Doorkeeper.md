@@ -49,10 +49,10 @@ Here's the diff:
  
 -    create_table :oauth_access_grants do |t|
 -      t.integer  :resource_owner_id, null: false
--      t.integer  :application_id,    null: false
+-      t.references  :application_id,    null: false
 +    create_table :oauth_access_grants, id: :uuid do |t|
 +      t.uuid     :resource_owner_id, null: false
-+      t.uuid     :application_id,    null: false
++      t.references     :application_id, type: :uuid,    null: false
        t.string   :token,             null: false
        t.integer  :expires_in,        null: false
        t.text     :redirect_uri,      null: false
@@ -62,10 +62,10 @@ Here's the diff:
  
 -    create_table :oauth_access_tokens do |t|
 -      t.integer  :resource_owner_id
--      t.integer  :application_id
+-      t.references  :application_id
 +    create_table :oauth_access_tokens, id: :uuid do |t|
 +      t.uuid     :resource_owner_id
-+      t.uuid     :application_id
++      t.references     :application_id, type: :uuid
        t.string   :token,             null: false
        t.string   :refresh_token
        t.integer  :expires_in
