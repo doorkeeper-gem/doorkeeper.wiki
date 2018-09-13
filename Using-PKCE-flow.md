@@ -9,7 +9,7 @@ On mobile apps common practice was: Usage of one hardcoded client_id and secret 
 
 ### The attack vector PKCE secures for:
 
-App A is developed by trusted source. It's redirect uri maybe something like: my-own-app://back-from-oauth
+App A is developed by trusted source. Its redirect uri maybe something like: my-own-app://back-from-oauth
 It implements the standard authorization code grant. It registers to my-own-app://back-from-oauth
 
 App B is developed by some harmful Hacker who decompiled App A and received client_id and secret. It registers to my-own-app://back-from-oauth, too. Somehow this Hacker gets a user of App A to install App B, too. When the user now starts App A and has to login again - after the redirect App B opens (current Android Versions now ask which app has to be opened - not so for iOS and old Android versions still on the market), gets the authorization code and can do a token request to make a valid access token out of it.
