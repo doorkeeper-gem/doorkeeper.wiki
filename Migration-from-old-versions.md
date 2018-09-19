@@ -18,6 +18,7 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 - Test suite now has a refactored infrastructure: `spec_helper_integration` now renamed to industry-standard `spec_helper`.
 - `custom_access_token_expires_in` option now provides a `Doorkeeper::OAuth::Authorization::Context` object (`|context|`) instead of raw params (`|client, grant_type, scopes|`). The context object has all these variables and you can access them in the block (like `context.grant_type` or `context.client`).
 - `admin_authenticator` block now returns "403 Forbidden" response by default if developer didn't declare another behavior explicitly.
+- Previously authorization code response route was `/oauth/authorize/<code>`, now it is `oauth/authorize/native?code=<code>` (in order to help applications to automatically find the code value).
 
 ### Other changes:
 
@@ -31,6 +32,7 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 ### API changes:
 
 - FactoryGirl changed to FactoryBot.
+- Previously authorization code response route was `/oauth/authorize/<code>`, now it is `oauth/authorize/native?code=<code>` (in order to help applications to automatically find the code value).
 
 ## From 2.x to 3.x
 ### API changes:
