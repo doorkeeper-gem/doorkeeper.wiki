@@ -16,7 +16,8 @@ config.omniauth :doorkeeper,
 In the doorkeeper strategy:
 
 ```ruby
-option :authorize_params, { locale: "en"}
+option :authorize_params, { locale: "en" }
+
 def setup_phase
   request.env['omniauth.strategy'].options[:authorize_params][:locale] = request.params["locale"]
 end
