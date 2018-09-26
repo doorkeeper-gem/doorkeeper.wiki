@@ -22,13 +22,9 @@ We've built a simple provider demo using Devise. Check it out [here](https://git
 
 ![railscasts](http://railscasts.com/static/episodes/stills/353-oauth-with-doorkeeper.png)
 
-[#353 OAuth with Doorkeeper](http://railscasts.com/episodes/353-oauth-with-doorkeeper)
+[#353: OAuth with Doorkeeper](http://railscasts.com/episodes/353-oauth-with-doorkeeper)
 
 For more example applications, see this [page in the wiki](https://github.com/applicake/doorkeeper/wiki/Example-Applications).
-
-## Contributing
-
-All pull requests are welcome and we love them!!! If you want to contribute, please read the [guide](https://github.com/applicake/doorkeeper/wiki/Contributing)
 
 ## Upgrading
 
@@ -36,6 +32,8 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 
 ## How to's
 
+- [Rails API authentication with Devise and Doorkeeper](https://scotch.io/@jiggs/rails-api-doorkeeper-devise)
+- [OAuth Implicit Grant with Grape, Doorkeeper and AngularJS](https://www.monterail.com/blog/2014/oauth-implicit-grant-with-grape-doorkeeper-and-angularjs)
 - [Using with `protected_attributes` gem](https://github.com/doorkeeper-gem/doorkeeper/wiki/Using-protected_attributes-in-Rails-4)
 - [Using ActionController::Metal with doorkeeper](https://github.com/applicake/doorkeeper/wiki/ActionController::Metal-with-doorkeeper)
 - [Interacting as an OAuth client with Doorkeeper](https://github.com/doorkeeper-gem/doorkeeper/wiki/Interacting-as-an-OAuth-client-with-Doorkeeper)
@@ -45,6 +43,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 - [Using with Grape](https://github.com/doorkeeper-gem/doorkeeper/wiki/Grape-integration)
 - [Grape + Doorkeeper + Swagger](https://github.com/sethherr/grape-doorkeeper)
 - [Devise Doorkeeper](https://github.com/betterup/devise-doorkeeper)
+- [Doorkeeper Omniauth OAuth Client @ GoRails](https://gorails.com/episodes/doorkeeper-omniauth-oauth-client)
 - [Doorkeeper and ActionCable](https://github.com/doorkeeper-gem/doorkeeper/wiki/Doorkeeper-and-ActionCable)
 - [Using PKCE flow](https://github.com/doorkeeper-gem/doorkeeper/wiki/Using-PKCE-flow)
 
@@ -100,8 +99,11 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 - [Testing controllers protected with doorkeeper](https://github.com/applicake/doorkeeper/wiki/Testing-protected-controllers)
 - [Testing your provider with OAuth2 gem](https://github.com/applicake/doorkeeper/wiki/Testing-your-provider-with-OAuth2-gem)
 
-
 You can also find [all the wiki pages here](https://github.com/doorkeeper-gem/doorkeeper/wiki/_pages).
+
+## Contributing
+
+All pull requests are welcome and we love them!!! If you want to contribute, please read the [guide](https://github.com/applicake/doorkeeper/wiki/Contributing)
 
 ## Some <3!
 
