@@ -30,7 +30,7 @@ For more example applications, see this [page in the wiki](https://github.com/ap
 
 Doorkeeper is in constant development and things change fast! Check out the [upgrade guide](https://github.com/applicake/doorkeeper/wiki/Migration-from-old-versions) for more information.
 
-## How to's
+## How to's / Tutorials
 
 - [Rails API authentication with Devise and Doorkeeper](https://scotch.io/@jiggs/rails-api-doorkeeper-devise)
 - [OAuth Implicit Grant with Grape, Doorkeeper and AngularJS](https://www.monterail.com/blog/2014/oauth-implicit-grant-with-grape-doorkeeper-and-angularjs)
@@ -42,10 +42,12 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 - [Using scopes](https://github.com/applicake/doorkeeper/wiki/Using-Scopes)
 - [Using with Grape](https://github.com/doorkeeper-gem/doorkeeper/wiki/Grape-integration)
 - [Grape + Doorkeeper + Swagger](https://github.com/sethherr/grape-doorkeeper)
-- [Devise Doorkeeper](https://github.com/betterup/devise-doorkeeper)
 - [Doorkeeper Omniauth OAuth Client @ GoRails](https://gorails.com/episodes/doorkeeper-omniauth-oauth-client)
 - [Doorkeeper and ActionCable](https://github.com/doorkeeper-gem/doorkeeper/wiki/Doorkeeper-and-ActionCable)
 - [Using PKCE flow](https://github.com/doorkeeper-gem/doorkeeper/wiki/Using-PKCE-flow)
+- [Play with Doorkeeper & Omniauth/OAuth2. Part 1.](http://jetrockets.pro/blog/protocol-oauth2-let-s-play-with-doorkeeper-omniauth-oauth2)
+- [Setting Up OAuth in an Ember/Rails App](https://codingitwrong.com/2018/03/12/setting-up-oauth-in-an-ember-rails-app.html)
+- [Creating an OAuth Provider](https://share.atelie.software/creating-an-oauth-provider-16109c6229dd)
 
 ### Extending
 
@@ -63,6 +65,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
   - [doorkeeper-sequel](https://github.com/nbulaj/doorkeeper-sequel): Sequel support for doorkeeper
   - [doorkeeper-couchbase](https://github.com/acaprojects/doorkeeper-couchbase): Couchbase Support for doorkeeper
 - Additional
+  - [devise-doorkeeper](https://github.com/betterup/devise-doorkeeper): Devise Doorkeeper
   - [doorkeeper-jwt](https://github.com/chriswarren/doorkeeper-jwt): Doorkeeper JWT support
   - [doorkeeper-i18n](https://github.com/doorkeeper-gem/doorkeeper-i18n): Translation files for doorkeeper
   - [doorkeeper-grants_assertion](https://github.com/doorkeeper-gem/doorkeeper-grants_assertion): Assertion grant extension for Doorkeeper
