@@ -26,7 +26,7 @@ def login
     login(user)
 
     if params[:after_login_path] # this you need to make sure to pass from links to initial redirect path
-      redirect_to(params[:after_login_path]
+      redirect_to(params[:after_login_path])
     end
   else
     # handle bad username and password
@@ -40,7 +40,7 @@ def create
     login(user)
 
     if params[:after_login_path] # this you need to make sure to pass from links to initial redirect path
-      redirect_to(params[:after_login_path]
+      redirect_to(params[:after_login_path])
     end
   else
     # handle invalid user
