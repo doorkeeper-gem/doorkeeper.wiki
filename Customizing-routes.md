@@ -66,7 +66,7 @@ You may want to change the controllers to your custom controllers with:
 
 Rails.application.routes.draw do
   use_doorkeeper do
-    # it accepts :authorizations, :tokens, :applications and :authorized_applications
+    # it accepts :authorizations, :tokens, :token_info, :applications and :authorized_applications
     controllers :applications => 'custom_applications'
   end
 end
@@ -86,7 +86,7 @@ If can change the alias options with `as`:
 ```ruby
 Rails.application.routes.draw do
   use_doorkeeper do
-    # it accepts :authorizations, :tokens, :applications and :authorized_applications
+    # it accepts :authorizations, :tokens, :token_info, :applications and :authorized_applications
     as :authorizations => 'custom_auth', :tokens => 'custom_token'
   end
 end
@@ -100,7 +100,7 @@ If you want to skip some routes and provide your own routes, use `skip_controlle
 ```ruby
 Rails.application.routes.draw do
   use_doorkeeper do
-    # it accepts :authorizations, :tokens, :applications and :authorized_applications
+    # it accepts :authorizations, :tokens, :token_info, :applications and :authorized_applications
     skip_controllers :applications, :authorized_applications
   end
 end
