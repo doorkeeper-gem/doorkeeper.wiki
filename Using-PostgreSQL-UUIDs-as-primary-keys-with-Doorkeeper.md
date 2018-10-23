@@ -3,14 +3,14 @@ PostgreSQL has a [native datatype for UUIDs](http://www.postgresql.org/docs/curr
 ## Enable the extension
 Before using UUIDs in PostgreSQL, you must first enable the extension. If you're already using UUIDs, you've already done this step. To enable the extension, generate a migration:
 
-    rails g migration enable_uuid_extension
+    rails g migration enable_pgcrypto_extension
 
 That should generate a migration that looks like this:
 
 ```ruby
 class EnableUuidExtension < ActiveRecord::Migration
   def change
-    enable_extension 'uuid-ossp'
+    enable_extension 'pgcrypto'
   end
 end
 ```
@@ -20,7 +20,7 @@ After you run the migration, you'll see the following addition at the top of you
 ```diff
    # These are extensions that must be enabled in order to support this database
    enable_extension "plpgsql"
-+  enable_extension "uuid-ossp"
++  enable_extension "pgcrypto"
 ```
 
 ## Edit the Doorkeeper migration
