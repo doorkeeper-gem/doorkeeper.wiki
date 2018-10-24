@@ -3,7 +3,7 @@ PostgreSQL has a [native datatype for UUIDs](http://www.postgresql.org/docs/curr
 ## Enable the extension
 Before using UUIDs in PostgreSQL, you must first enable the extension. If you're already using UUIDs, you've already done this step. To enable the extension, generate a migration:
 
-    rails g migration enable_pgcrypto_extension
+    rails g migration enable_pgcrypto_extension # enable_uuid_extension
 
 That should generate a migration that looks like this:
 
