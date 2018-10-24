@@ -14,10 +14,10 @@ Doorkeeper.configure do
 end
 ```
 
-For Doorkeeper 2.1+, you'll need to add `password` as an acceptable grant type.  In your initializer after the `Doorkeeper.configure` block, add:
+For Doorkeeper 2.1+, you'll need to add `password` as an acceptable grant type. In your initializer, make sure `password` is part of your `grant_flows` so you have at least (you can have others):
 
 ```ruby
-Doorkeeper.configuration.token_grant_types << "password"
+grant_flows %w[password]
 ```
 
 Newer versions of devise don't provide the `authenticate!` method anymore, and you can use:
