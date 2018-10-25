@@ -26,7 +26,7 @@ Newer versions of devise don't provide the `authenticate!` method anymore, and y
 Doorkeeper.configure do
   resource_owner_from_credentials do |routes|
     user = User.find_for_database_authentication(:email => params[:username])
-    if user && user.active_for_authentication? { user.valid_password?(params[:password]) }
+    if user&.valid_for_authentication? { user.valid_password?(params[:password]) } && user&.active_for_authentication?
       user
     end
   end
