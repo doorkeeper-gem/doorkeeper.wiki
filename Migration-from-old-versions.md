@@ -13,6 +13,7 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 
 ### API changes:
 
+- **[IMPORTANT]**: Doorkeeper JSON responses changed: `scopes` field was replaced with `scope`, `expires_in_seconds` to `expires_in` to be consistent and match the RFC.
 - `Doorkeeper#configured?`, `Doorkeeper#database_installed?`, and `Doorkeeper#installed?` methods were removed, so any Doorkeeper ORM extension doesn't need to support these methods starting from 5.0.
 - Many memoized and other instance variables (like `@token` in `doorkeeper_token` method for `Doorkeeper::Helpers::Controller`) were renamed during refactoring, so if you are using them — just don't do it and call the original methods (helpers, etc) in order to get the required value.
 - Test suite now has a refactored infrastructure: `spec_helper_integration` now renamed to industry-standard `spec_helper`.
