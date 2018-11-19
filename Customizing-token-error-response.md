@@ -1,6 +1,6 @@
 ## Token error response customization
 
-1) Create `custom_token_error_response.rb` file under `lib` folder. Remember to add lid directory to Rails eager_loading (autoloading) paths. Then override `body` method of doorkeeper oauth error module.
+1) Create `custom_token_error_response.rb` file under `lib` folder. Remember to add lib directory to Rails eager_loading (autoloading) paths. Then override `body` method of doorkeeper oauth error module.
 
 ```ruby
 # lib/custom_token_error_response.rb
