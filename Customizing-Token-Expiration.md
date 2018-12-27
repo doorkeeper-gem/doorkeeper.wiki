@@ -41,6 +41,7 @@ Doorkeeper.configure do
   # ...
 
   custom_access_token_expires_in do |context|
+     # context.grant_type for grant_type, context.client for client, context.scopes for scopes
      if context.grant_type == Doorkeeper::OAuth::CLIENT_CREDENTIALS # see Doorkeeper::OAuth::GRANT_TYPES for other types
        2.hours.to_i
      else 
