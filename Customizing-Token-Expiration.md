@@ -34,14 +34,14 @@ Doorkeeper.configure do
 end
 ```
 
-Starting from Doorkeeper 5.0 ([pull/1049](https://github.com/doorkeeper-gem/doorkeeper/pull/1049)) you can access grant type when generating custom token TTL:
+Starting from Doorkeeper 5.0 ([pull/1049](https://github.com/doorkeeper-gem/doorkeeper/pull/1049),[pull/1102](https://github.com/doorkeeper-gem/doorkeeper/pull/1102)) you can access client, grant_type and scopes when generating custom token TTL:
 
 ``` ruby
 Doorkeeper.configure do
   # ...
 
-  custom_access_token_expires_in do |app, grant|
-     if grant == Doorkeeper::OAuth::CLIENT_CREDENTIALS # see Doorkeeper::OAuth::GRANT_TYPES for other types
+  custom_access_token_expires_in do |context|
+     if context.grant_type == Doorkeeper::OAuth::CLIENT_CREDENTIALS # see Doorkeeper::OAuth::GRANT_TYPES for other types
        2.hours.to_i
      else 
        15.minutes.to_i
