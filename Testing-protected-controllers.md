@@ -10,8 +10,8 @@ describe Api::V1::ProfilesController do
     let(:token) { double :acceptable? => true }
 
     before do
-      controller.stub(:doorkeeper_token) { token }
-      # allow(controller).to receive(:doorkeeper_token) {token} # => RSpec 3
+      allow(controller).to receive(:doorkeeper_token) { token }
+      # controller.stub(:doorkeeper_token) { token } # => RSpec 2
     end
 
     it 'responds with 200' do
@@ -48,8 +48,8 @@ describe 'POST #create (with scopes)' do
   end
 
   before do
-    controller.stub(:doorkeeper_token) { token }
-    # allow(controller).to receive(:doorkeeper_token) {token} # => RSpec 3
+    allow(controller).to receive(:doorkeeper_token) { token }
+    # controller.stub(:doorkeeper_token) { token } # => RSpec 2
   end
 
   it 'creates the profile' do
