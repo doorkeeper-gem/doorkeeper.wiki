@@ -11,7 +11,7 @@ resource_owner_authenticator do |routes|
 end
 ```
 
-Also, you need to not call `authenticate_#{resource_name}` in the `authenticate_scope!` function. The best way is to redefine yourself the function in your registration controller with:
+Also, you need to not call `authenticate_#{resource_name}!` in the `authenticate_scope!` function. The best way is to redefine yourself the function in your registration controller with:
 ```ruby
   def authenticate_scope!
     # send(:"authenticate_#{resource_name}!", force: true)
