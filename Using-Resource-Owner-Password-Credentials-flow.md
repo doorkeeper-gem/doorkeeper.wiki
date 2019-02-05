@@ -25,9 +25,9 @@ Newer versions of devise don't provide the `authenticate!` method anymore, and y
 ```ruby
 Doorkeeper.configure do
   resource_owner_from_credentials do |routes|
-    user = User.find_for_database_authentication(:email => params[:username])
+    user = User.find_for_database_authentication(email: params[:username])
     if user&.valid_for_authentication? { user.valid_password?(params[:password]) } && user&.active_for_authentication?
-      request.env['warden'].set_user(user, :scope => :user, :store => false)
+      request.env['warden'].set_user(user, scope: :user, store: false)
       user
     end
   end
@@ -39,10 +39,12 @@ Alternatively, you can also run the authentication through warden. This requires
 ```ruby
 Doorkeeper.configure do
   resource_owner_from_credentials do |routes|
-    request.params[:user] = {:email => request.params[:username], :password => request.params[:password]}
+    request.params[:user] = {email: request.params[:username], password: request.params[:password]}
     request.env["warden"].logout(:user)
     request.env["devise.allow_params_authentication"] = true
-    request.env["warden"].authenticate!(:scope => :user, :store => false)
+    # Set `store: false` to stop Warden from storing user in session
+    # https://github.com/doorkeeper-gem/doorkeeper/issues/475#issuecomment-305517549
+    request.env["warden"].authenticate!(scope: :user, store: false)
   end
 end
 ```
@@ -53,7 +55,7 @@ end
 For testing you can use the `oauth2` ruby gem:
 
 ```ruby
-client = OAuth2::Client.new('the_client_id', 'the_client_secret', :site => "http://example.com")
+client = OAuth2::Client.new('the_client_id', 'the_client_secret', site: "http://example.com")
 access_token = client.password.get_token('user@example.com', 'sekret')
 puts access_token.token
 ```
