@@ -26,6 +26,10 @@ We've built a simple provider demo using Devise. Check it out [here](https://git
 
 For more example applications, see this [page in the wiki](https://github.com/applicake/doorkeeper/wiki/Example-Applications).
 
+## Alternatives
+
+If Doorkeeper is not for you, if you need consulting or customer support, the paying alternative of Doorkeeper gem, is cloud-based [OAuth.io](https://oauth.io)
+
 ## Upgrading
 
 Doorkeeper is in constant development and things change fast! Check out the [upgrade guide](https://github.com/applicake/doorkeeper/wiki/Migration-from-old-versions) for more information.
@@ -52,7 +56,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 ### Extending
 
 - [Using OmniAuth to authenticate for Doorkeeper](http://www.polyglotprogramminginc.com/using-omniauth-to-authenticate-for-doorkeeper/)
-- [Create a OmniAuth strategy for your provider](https://github.com/applicake/doorkeeper/wiki/Create-a-OmniAuth-strategy-for-your-provider)
+- [Create an OmniAuth strategy for your provider](https://github.com/applicake/doorkeeper/wiki/Create-a-OmniAuth-strategy-for-your-provider)
 - [Associate users to OAuth applications (ownership)](https://github.com/applicake/doorkeeper/wiki/Associate-users-to-OAuth-applications-%28ownership%29)
 - [CORS - Cross Origin Resource Sharing](https://github.com/applicake/doorkeeper/wiki/%5BCORS%5D-Cross-Origin-Resource-Sharing)
 - [Rate limit with Redis](https://github.com/applicake/doorkeeper/wiki/Rate-limit-with-Redis)
