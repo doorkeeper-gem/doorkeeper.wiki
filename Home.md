@@ -26,10 +26,6 @@ We've built a simple provider demo using Devise. Check it out [here](https://git
 
 For more example applications, see this [page in the wiki](https://github.com/applicake/doorkeeper/wiki/Example-Applications).
 
-## Alternatives
-
-If Doorkeeper is not for you, if you need consulting or customer support, the paying alternative of Doorkeeper gem, is cloud-based [OAuth.io](https://oauth.io)
-
 ## Upgrading
 
 Doorkeeper is in constant development and things change fast! Check out the [upgrade guide](https://github.com/applicake/doorkeeper/wiki/Migration-from-old-versions) for more information.
