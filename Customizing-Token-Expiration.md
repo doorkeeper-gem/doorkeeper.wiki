@@ -20,7 +20,7 @@ Doorkeeper.configure do
 end
 ```
 
-If you set the option to `nil` the access token will never expire (not recommended)
+If you set the option to `nil` the access token will never expire (**not recommended**)
 
 If you need custom expiration time you can use `custom_access_token_expires_in` configuration option:
 
@@ -35,7 +35,9 @@ Doorkeeper.configure do
 end
 ```
 
-Starting from Doorkeeper 5.0 ([pull/1049](https://github.com/doorkeeper-gem/doorkeeper/pull/1049),[pull/1102](https://github.com/doorkeeper-gem/doorkeeper/pull/1102)) you can access client, grant_type and scopes when generating custom token TTL:
+**IMPORTANT**: if this configuration block returns `nil`, then Doorkeeper will take the value from `access_token_expires_in` configuration option (or it's default). Starting from Doorkeeper 5.1.x you can return `Float::INIFINITY` from this block if you really need to issue a non-expiring token (**not recommended**, use short-time period instead).
+
+Starting from Doorkeeper 5.0 ([pull/1049](https://github.com/doorkeeper-gem/doorkeeper/pull/1049), [pull/1102](https://github.com/doorkeeper-gem/doorkeeper/pull/1102)) you can access _client_, _grant_type_ and _scopes_ when generating custom token TTL:
 
 ``` ruby
 Doorkeeper.configure do
