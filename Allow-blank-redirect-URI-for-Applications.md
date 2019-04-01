@@ -33,3 +33,5 @@ Doorkeeper.configure do
   end
 end
 ```
+
+**[IMPORTANT]**: don't forget that if you will enable oauth grant flows that require redirect URI (like authorization code or implicit) after some time using URI-less flows - your applications automatically becomes invalid because they have a blank value. BTW, it wouldn't break existing clients, but you wouldn't be able to create a new application without redirect URI using Doorkeeper admin panel or edit existing one with empty redirect URI. So use this feature carefully.
