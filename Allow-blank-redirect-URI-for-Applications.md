@@ -1,4 +1,4 @@
-Starting from Doorkeeper 5.1 you can allow users to create an applications with blank redirect URI in case your server configured to allow URI-less OAuth grant flows like _Client Credentials_ or _Resource Owner Password Credentials_ (just like Twitter does). 
+Starting from Doorkeeper **5.1** you can allow users to create an applications with blank redirect URI in case your server configured to allow URI-less OAuth grant flows like _Client Credentials_ or _Resource Owner Password Credentials_ (just like Twitter does). 
 
 ```ruby
 # config/initializers/doorkeeper.rb
