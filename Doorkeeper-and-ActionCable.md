@@ -20,11 +20,8 @@ module ApplicationCable
     end
 
     def doorkeeper_token
-      @doorkeeper_token ||= Doorkeeper::OAuth::Token.authenticate request, *config_methods
-    end
-
-    def config_methods
       @config_methods ||= Doorkeeper.configuration.access_token_methods
+      @doorkeeper_token ||= Doorkeeper::OAuth::Token.authenticate request, *@config_methods
     end
 
   end
