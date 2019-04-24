@@ -5,6 +5,7 @@ You need to store access token somewhere on a frontend app (local storage or any
 ```ruby
 module ApplicationCable
   class Connection < ActionCable::Connection::Base
+    include Doorkeeper::Helpers::Controller
     identified_by :current_user
 
     def connect
@@ -14,16 +15,11 @@ module ApplicationCable
     protected
 
     def authenticate!
-      user = User.find_by(id: access_token.try(:resource_owner_id))
+      user = User.find_by(id: doorkeeper_token.try(:resource_owner_id))
 
       user || reject_unauthorized_connection
     end
 
-    def access_token
-      @access_token ||= Doorkeeper::AccessToken.by_token(
-        request.query_parameters[:access_token]
-      )
-    end
   end
 end
 
@@ -36,5 +32,3 @@ class SomeChannel < ApplicationCable::Channel
   end
 end
 ```
-
-Then you need to provide an access token with the requests from your client applications.
