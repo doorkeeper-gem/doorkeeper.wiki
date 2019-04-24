@@ -5,7 +5,6 @@ You need to store access token somewhere on a frontend app (local storage or any
 ```ruby
 module ApplicationCable
   class Connection < ActionCable::Connection::Base
-    include Doorkeeper::Helpers::Controller
     identified_by :current_user
 
     def connect
@@ -18,6 +17,14 @@ module ApplicationCable
       user = User.find_by(id: doorkeeper_token.try(:resource_owner_id))
 
       user || reject_unauthorized_connection
+    end
+
+    def doorkeeper_token
+      @doorkeeper_token ||= Doorkeeper::OAuth::Token.authenticate request, *config_methods
+    end
+
+    def config_methods
+      @config_methods ||= Doorkeeper.configuration.access_token_methods
     end
 
   end
