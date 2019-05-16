@@ -8,7 +8,7 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 ### API changes:
 
 * Error responses now return a 400 HTTP status by default (previously 401), and a 401 only for `invalid_client` and `invalid_token` errors.
-* Those who defined `custom_access_token_expires_in` configuration option need to check their block implementation: if you are calling `oauth_client.application` to get `Doorkeeper::Application` instance of you client application, then you need to replace it with just `oauth_client`.
+* Those who defined `custom_access_token_expires_in` configuration option need to check their block implementation: if you are calling `oauth_client.application` to get `Doorkeeper::Application` instance of your client application, then you need to replace it with just `oauth_client`.
 * **[IMPORTANT]**: Doorkeeper access token value, client secrets and so on now has more complexity. It may have possible side-effects in case you have custom database constraints for access token value / application secrets / refresh tokens or you patched Doorkeeper models and introduced token value validations, or you are using database with case-insensitive `WHERE` clause like MySQL (in this case you can face some collisions). Doorkeeper < 5.1.x access token value matched `[a-f0-9]` regex, and now it matches `[a-zA-Z0-9\-_]`. In case you have some db restrictions and you don't use custom token generator please change configuration option `default_generator_method` in `config/initializers/doorkeeper.rb` to `:hex`.
 
 ## From 4.x to 5.x
