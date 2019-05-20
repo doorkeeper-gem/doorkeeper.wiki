@@ -80,7 +80,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 
 ### Configuration
 
-**NOTE**: Something may be changed in new versions of the gem, so first read the main documentation or NEWS.md for additional info.
+**NOTE**: Something may be changed in new versions of the gem, so first read the main documentation or CHANGELOG.md for additional info.
 
 - Customization:
   - [Customize tokens expiration](https://github.com/applicake/doorkeeper/wiki/Customizing-Token-Expiration)
