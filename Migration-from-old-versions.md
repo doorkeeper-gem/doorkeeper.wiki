@@ -1,8 +1,13 @@
-The intent of this document is to make migration of breaking changes as easy as possible. Please note that all breaking changes may not be included here. Please check the [NEWS.md](https://github.com/doorkeeper-gem/doorkeeper/blob/master/NEWS.md) for a full list of changes before finalizing the upgrade process.
+The intent of this document is to make migration of breaking changes as easy as possible. Please note that all breaking changes may not be included here. Please check the [CHANGELOG.md](https://github.com/doorkeeper-gem/doorkeeper/blob/master/CHANGELOG.md) for a full list of changes before finalizing the upgrade process.
 
 ## Newer versions
 
-Follow latest changes (specially backwards incompatible ones, we follow semantic versioning) in the NEWS: https://github.com/doorkeeper-gem/doorkeeper/blob/master/NEWS.md.
+Follow latest changes (specially backwards incompatible ones, we follow semantic versioning) in the CHANGELOG: https://github.com/doorkeeper-gem/doorkeeper/blob/master/CHANGELOG.md.
+
+## From 5.1.0 to 5.1.x
+### API changes:
+
+* `native_redirect_uri` option is deprecated now and will be removed soon (see more details here [#1238](https://github.com/doorkeeper-gem/doorkeeper/pull/1238)).
 
 ## From 5.x to 5.1.x
 ### API changes:
