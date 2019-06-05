@@ -14,6 +14,10 @@ module CustomTokenErrorResponse
     # or merge with existing values by
     # super.merge({key: value})
   end
+
+  def status
+    :unauthorized
+  end
 end
 ```
 
