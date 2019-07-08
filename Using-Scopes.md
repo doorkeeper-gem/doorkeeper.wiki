@@ -44,7 +44,7 @@ en:
 
 ### Using in your API
 
-You can specify which actions require a specific access token scope. If the access token does not contain the any of the scopes passed, then you'll get a `401 unauthorized` response.
+You can specify which actions require a specific access token scope. If the access token does not contain any of the scopes passed, then you'll get a `401 unauthorized` response.
 
 ```ruby
 class Api::V1::ProductsController < Api::V1::ApiController
