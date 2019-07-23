@@ -23,3 +23,7 @@ Now when the mobile app redirects into the browser to https://<doorkeeper-app>/o
 When your app opens after the redirect to the redirect_uri and the app got the `authorization_code`, add another parameter to your token request. Next to `code`, `client_id` or `grant_type`, you add the `code_verifier` to your /oauth/token POST request. Doorkeeper will now use the already known `code_challenge_method` to create its own `code_challenge` from `code_verifier` — and compare it to the already stored `code_challenge` from `/oauth/authorize` request. If they do not match, you get an error message to have done an `invalid_request`.
 
 If now App B receives the authentication code, it cannot request a token for it, since it cannot know the nonce that was created only for this one request.
+
+## PKCE and refresh tokens
+
+Discussion over PKCE flow and refresh tokens you can find here: https://github.com/doorkeeper-gem/doorkeeper/issues/1285
