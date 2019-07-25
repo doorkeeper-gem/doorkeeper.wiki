@@ -11,7 +11,7 @@ Doorkeeper.configure do
     if user
       user
     else
-      redirect_to(login_or_register_path(after_login_path: request.full_path)
+      redirect_to(login_or_register_path(after_login_path: request.params[:redirect_uri])
     end
   end
 end
