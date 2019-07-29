@@ -41,7 +41,7 @@ Here's the diff:
 -    create_table :oauth_applications do |t|
 +    create_table :oauth_applications, id: :uuid do |t|
        t.string  :name,         null: false
-       t.string  :uid,          null: false
+-      t.string  :uid,          null: false
        t.string  :secret,       null: false
 @@ -11,9 +11,9 @@
  
