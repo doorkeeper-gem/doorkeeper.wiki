@@ -45,7 +45,7 @@ Here's the diff:
        t.string  :secret,       null: false
 @@ -11,9 +11,9 @@
  
-     add_index :oauth_applications, :uid, unique: true
+-    add_index :oauth_applications, :uid, unique: true
  
 -    create_table :oauth_access_grants do |t|
 -      t.integer  :resource_owner_id, null: false
