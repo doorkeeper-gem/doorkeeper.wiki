@@ -48,5 +48,5 @@ def create
 end
 ```
 
-Check out for additional info: https://github.com/doorkeeper-gem/doorkeeper/issues/955
+Check out for additional info: https://github.com/doorkeeper-gem/doorkeeper/issues/955  
 You may also want to return token in SPA application https://github.com/doorkeeper-gem/doorkeeper/issues/846
