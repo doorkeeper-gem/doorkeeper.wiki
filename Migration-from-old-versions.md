@@ -4,6 +4,25 @@ The intent of this document is to make migration of breaking changes as easy as 
 
 Follow latest changes (specially backwards incompatible ones, we follow semantic versioning) in the CHANGELOG: https://github.com/doorkeeper-gem/doorkeeper/blob/master/CHANGELOG.md.
 
+## From 5.1.x to 5.2.x
+### API changes:
+* Return error message properly, add descriptive `error_description` for `invalid_request` error:
+```yml
+# invalid_request error message
+# config/locales/en.yml
+invalid_request:
+  unknown: 'The request is missing a required parameter, includes an unsupported parameter value, or is otherwise malformed.'
+  missing_param: 'Missing required parameter: #{value}.'
+  not_support_pkce: 'Invalid code_verifier parameter. Server does not support pkce.'
+  request_not_authorized: 'Request need to be authorized. Required parameter for authorizing request is missing or invalid.'
+```
+
+### Database changes:
+* As [RFC6749#section-3.3](https://tools.ietf.org/html/rfc6749#section-3.3), `scope` param need to be provided at authorization request in case server doesn't defined `default_scope` --> Change column attribute: `scopes` of `oauth_access_grants` (table that saving authorization_code) MUST NOT be null.
+* Change made at: `lib/generators/doorkeeper/templates/migration.rb.erb`
+Of the `oauth_access_grants` table, change `scopes` to [null: false, default: ''](https://github.com/doorkeeper-gem/doorkeeper/pull/1277/files#diff-30a229e46cde1768502bf85189f63440R27)
+
+
 ## From 5.1.0 to 5.1.x
 ### API changes:
 
