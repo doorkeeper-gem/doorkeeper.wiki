@@ -24,7 +24,9 @@ When your app opens after the redirect to the redirect_uri and the app got the `
 
 If now App B receives the authentication code, it cannot request a token for it, since it cannot know the nonce that was created only for this one request.
 
-If you want to enable PKCE flow for mobile apps, you need to generate another migration:
+## How to enable
+
+If you want to enable PKCE flow you need to generate another migration:
 ```
 bundle exec rails generate doorkeeper:pkce
 ```
