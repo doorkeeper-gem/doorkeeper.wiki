@@ -24,6 +24,10 @@ When your app opens after the redirect to the redirect_uri and the app got the `
 
 If now App B receives the authentication code, it cannot request a token for it, since it cannot know the nonce that was created only for this one request.
 
+If you want to enable PKCE flow for mobile apps, you need to generate another migration:
+`bundle exec rails generate doorkeeper:pkce`
+This step is optional and you will be able to add this later if necessary.
+
 ## PKCE and refresh tokens
 
 Discussion over PKCE flow and refresh tokens you can find here: https://github.com/doorkeeper-gem/doorkeeper/issues/1285
