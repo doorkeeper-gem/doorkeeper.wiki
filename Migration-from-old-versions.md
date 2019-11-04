@@ -12,7 +12,7 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 # config/locales/en.yml
 invalid_request:
   unknown: 'The request is missing a required parameter, includes an unsupported parameter value, or is otherwise malformed.'
-  missing_param: 'Missing required parameter: #{value}.'
+  missing_param: 'Missing required parameter: %{value}.'
   not_support_pkce: 'Invalid code_verifier parameter. Server does not support pkce.'
   request_not_authorized: 'Request need to be authorized. Required parameter for authorizing request is missing or invalid.'
 ```
