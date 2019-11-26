@@ -18,7 +18,9 @@ module ApplicationCable
 
       user || reject_unauthorized_connection
     end
-
+ # this will still allow expired tokens
+ # you will need to check if token is valid with something like
+ #  doorkeeper_token&.acceptable?(@_doorkeeper_scopes)
     def doorkeeper_token
       ::Doorkeeper.authenticate(request)
     end
