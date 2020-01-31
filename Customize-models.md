@@ -1,0 +1,1 @@
+More info could be found here: https://doorkeeper.gitbook.io/guides/configuration/models
