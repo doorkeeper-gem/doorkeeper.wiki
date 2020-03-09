@@ -4,6 +4,11 @@ The intent of this document is to make migration of breaking changes as easy as 
 
 Follow latest changes (specially backwards incompatible ones, we follow semantic versioning) in the CHANGELOG: https://github.com/doorkeeper-gem/doorkeeper/blob/master/CHANGELOG.md.
 
+## From 5.x to 5.4.x
+### API changes:
+* Token revocation endpoint now requires strict client authentication as required by the RFC 7009. So clients need to send `client_id` (in case of public clients) and `client_id` & `client_secret` (for private clients).
+* Doorkeeper now supports polymorphic resource owners (if configured), so internals were changes to pass `resource owner` instance across the methods and objects, not just it's ID. So if you have some patches for Doorkeeper internals - you need to change them. See [#1355](https://github.com/doorkeeper-gem/doorkeeper/pull/1355) for details.
+
 ## From 5.1.x to 5.2.x
 ### API changes:
 * Return error message properly, add descriptive `error_description` for `invalid_request` error:
