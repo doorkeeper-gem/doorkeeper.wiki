@@ -2,7 +2,7 @@ Few things you should be aware of when testing controllers protected by doorkeep
 
 ## Request Specs
 
-If you're using RSpec, the recommendation is to use request specs, not controller specs:
+If you're using RSpec, the recommendation from [their release notes](http://rspec.info/blog/2016/07/rspec-3-5-has-been-released/) is to use request specs, not controller specs:
 
 > The official recommendation of the Rails team and the RSpec core team is to write [request specs](https://relishapp.com/rspec/rspec-rails/docs/request-specs/request-spec) instead.
 
