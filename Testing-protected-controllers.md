@@ -1,5 +1,52 @@
 Few things you should be aware of when testing controllers protected by doorkeeper.
 
+## Request Specs
+
+If you're using RSpec, the recommendation is to use request specs, not controller specs:
+
+> The official recommendation of the Rails team and the RSpec core team is to write [request specs](https://relishapp.com/rspec/rspec-rails/docs/request-specs/request-spec) instead.
+
+Here's one example of an RSpec request test:
+
+```ruby
+describe 'Credentials', type: :request do
+  context 'when unauthorized' do
+    it 'fails with HTTP 401' do
+      get '/me'
+      expect(response).to have_http_status(:unauthorized)
+    end
+  end
+
+  context 'when authorized' do
+    let!(:application) { FactoryBot.create(:application) }
+    let!(:user)        { FactoryBot.create(:user) }
+    let!(:token)       { FactoryBot.create(:access_token, application: application, resource_owner_id: user.id) }
+
+    it 'succeeds' do
+      get '/me', params: {}, headers: { 'Authorization': 'Bearer ' + token.token }
+      expect(response).to be_successful
+      expect(response.body).to eq(user.to_json)
+    end
+  end
+end
+```
+
+### Scopes
+
+If you have an action that requires a specific scope, you can specify the scopes in your factory, for example:
+
+```ruby
+FactoryBot.define do
+  factory :access_token, class: 'Doorkeeper::AccessToken' do
+    application
+    expires_in { 2.hours }
+    scopes { 'public' }
+  end
+end
+```
+
+## Controller Specs
+
 ### Valid tokens
 
 in the majority of cases, you'll only need to stub the `doorkeeper_token` method in your controller:
@@ -117,4 +164,4 @@ end
 
 ## More examples
 
-For more examples, check the doorkeeper provider [app on Github here](https://github.com/applicake/doorkeeper-provider-app).
+For more examples, check the doorkeeper provider [app on GitHub here](https://github.com/applicake/doorkeeper-provider-app).
