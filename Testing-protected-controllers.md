@@ -18,9 +18,9 @@ describe 'Credentials', type: :request do
   end
 
   context 'when authorized' do
-    let!(:application) { FactoryBot.create(:application) }
-    let!(:user)        { FactoryBot.create(:user) }
-    let!(:token)       { FactoryBot.create(:access_token, application: application, resource_owner_id: user.id) }
+    let(:application) { FactoryBot.create(:application) }
+    let(:user)        { FactoryBot.create(:user) }
+    let(:token)       { FactoryBot.create(:access_token, application: application, resource_owner_id: user.id) }
 
     it 'succeeds' do
       get '/me', params: {}, headers: { 'Authorization': 'Bearer ' + token.token }
