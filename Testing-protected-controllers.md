@@ -54,7 +54,7 @@ in the majority of cases, you'll only need to stub the `doorkeeper_token` method
 ```ruby
 describe Api::V1::ProfilesController do
   describe 'GET #index' do
-    let(:token) { double :acceptable? => true }
+    let(:token) { instance_double('Doorkeeper::AccessToken', :acceptable? => true) }
 
     before do
       allow(controller).to receive(:doorkeeper_token) { token }
@@ -69,7 +69,16 @@ describe Api::V1::ProfilesController do
 end
 ```
 
-Stubbing `:acceptable? => true` will bypass the doorkeeper filter, since the token is valid. If you prefer to return `false` then the response status will be `401 unauthorized`.
+Stubbing
+
+ - `:acceptable? => true` will bypass the doorkeeper filter, since the token is valid
+ - `:acceptable? => false` will force the response status to be `401 unauthorized`
+
+You can also stub the `resource_owner_id` to have the stubben token authenticate a specific user, e.g.:
+
+```ruby
+let(:token) { instance_double('Doorkeeper::AccessToken', acceptable?: true, resource_owner_id: user.id) }
+```
 
 ### Scopes
 
