@@ -125,12 +125,11 @@ feature 'OAuth authorization' do
     token = client.password.get_token(user.email, user.password)
     token.should_not be_expired
     Timecop.freeze(Time.now + 1.day) do
-        expect(token).to be_expired
+      expect(token).to be_expired
 
-        token = token.refresh!
-        expect(token).not_to be_expired
-      end
-
+      token = token.refresh!
+      expect(token).not_to be_expired
+    end
   end
 end
 ```
