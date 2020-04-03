@@ -108,3 +108,29 @@ end
 ```
 
 To get this example above to work you'll also have to follow the [Using Resource Owner Password Credentials flow](https://github.com/applicake/doorkeeper/wiki/Using-Resource-Owner-Password-Credentials-flow).
+
+Testing the Refresh token is also quite easy, just call `#refresh!` on the OAuth2 token:
+``` ruby
+require 'acceptance/acceptance_helper'
+
+feature 'OAuth authorization' do
+  let(:app) { create(:application) }
+  let(:user) { create(:user) }
+
+  scenario 'refresh ok' do
+    client = OAuth2::Client.new(app.uid, app.secret) do |b|
+      b.request :url_encoded
+      b.adapter :rack, Rails.application
+    end
+    token = client.password.get_token(user.email, user.password)
+    token.should_not be_expired
+    Timecop.freeze(Time.now + 1.day) do
+        expect(token).to be_expired
+
+        token = token.refresh!
+        expect(token).not_to be_expired
+      end
+
+  end
+end
+```
