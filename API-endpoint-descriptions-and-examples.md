@@ -6,6 +6,7 @@
                               POST   /oauth/authorize(.:format)                         doorkeeper/authorizations#create
                               DELETE /oauth/authorize(.:format)                         doorkeeper/authorizations#destroy
                   oauth_token POST   /oauth/token(.:format)                             doorkeeper/tokens#create
+             oauth_token_info GET    /oauth/token/info(.:format)
                  oauth_revoke POST   /oauth/revoke(.:format)                            doorkeeper/tokens#revoke
              oauth_introspect POST   /oauth/introspect(.:format)                        doorkeeper/tokens#introspect
            oauth_applications GET    /oauth/applications(.:format)                      doorkeeper/applications#index
