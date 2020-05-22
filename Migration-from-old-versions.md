@@ -8,7 +8,7 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 ### API changes:
 * Token revocation endpoint now requires strict client authentication as required by the RFC 7009. So clients need to send `client_id` (in case of public clients) and `client_id` & `client_secret` (for private clients).
 
-  **Please** take a look at section [_2.1. Revocation Request_](https://tools.ietf.org/html/rfc6749#section-2.3) of the RFC7009 and then section 2.3. _Client Authentication_ of RFC6749 to get more info on how you could implement authentication (via HTTP Auth header or via params which is not recommended).
+  **Please** take a look at section [_2.1. Revocation Request_](https://tools.ietf.org/html/rfc6749#section-2.3) of the RFC7009 and then section 2.3. _Client Authentication_ of RFC6749 with section _5. Security Considerations_ of RFC7009 to get more info on how you could implement authentication (via HTTP Auth header or via params which is not recommended).
 * Doorkeeper now supports polymorphic resource owners (if configured), so internals were changes to pass `resource owner` instance across the methods and objects, not just it's ID. So if you have some patches for Doorkeeper internals - you need to change them. See [#1355](https://github.com/doorkeeper-gem/doorkeeper/pull/1355) for details.
 * Doorkeeper built-in Application views not strictly set `as` option equal to `doorkepeer_application` for `form_for`. If you previously changed it on your custom views or overridden controller - make sure you didn't break something.
 
