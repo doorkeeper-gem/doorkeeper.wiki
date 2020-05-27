@@ -46,7 +46,7 @@ Of the `oauth_access_grants` table, change `scopes` to [null: false, default: ''
 ## From 4.x to 5.x
 ### Database changes:
 
-- `Doorkeeper::Application` now has a new boolean column named `confidential` that is `true` by default and has `NOT NULL CONSTRAINT`. This column is required to allow creating Public & Private Clients as mentioned in Section 8.5 of draft-ietf-oauth-native-apps-12 of OAuth 2 RFC which was previously unavailable. If you are migrating from the Doorkeeper <= 5.0, then you can easily add this column by generating a proper migration file using the following command: `rails g doorkeeper:confidential_applications`.
+- `Doorkeeper::Application` now has a new boolean column named `confidential` that is `true` by default and has `NOT NULL CONSTRAINT`. This column is required to allow creating Public & Private Clients as mentioned in Section 8.5 of draft-ietf-oauth-native-apps-12 of OAuth 2 RFC which was previously unavailable. If you are migrating from the Doorkeeper <= 5.0, then you can easily add this column by generating a proper migration file using the following command: `rails generate doorkeeper:add_client_confidentiality`.
 
   **[IMPORTANT]**: all the applications (clients) starting from 5.0 / 4.4.x releases are considered as private by default. You need to manually change `confidential` column to `false` if you are using public clients, otherwise your mobile or other applications will not be able to authorize. See [#1142](https://github.com/doorkeeper-gem/doorkeeper/issues/1142) for more details.
 
