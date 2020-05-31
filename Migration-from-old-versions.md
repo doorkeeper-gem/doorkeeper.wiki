@@ -4,6 +4,12 @@ The intent of this document is to make migration of breaking changes as easy as 
 
 Follow latest changes (specially backwards incompatible ones, we follow semantic versioning) in the CHANGELOG: https://github.com/doorkeeper-gem/doorkeeper/blob/master/CHANGELOG.md.
 
+## From 5.x to 5.5.x
+### API changes:
+* Starting from Doorkeeper 5.5 client authentication for Resource Owner Password Grant is **required** as stated in OAuth RFC.
+
+  **[IMPORTANT]** you need to create a new OAuth client (Doorkeeper::Application) if yoo didn't have it before and use client credentials in HTTP Basic auth if you previously used this grant flow without client authentication. For migration purposes you could enable skip_client_authentication_for_password_grant configuration option to true, but such behavior (as well as configuration option) would be completely removed in a future version of Doorkeeper. All the users of your provider application now need to include client credentials when they use this grant flow.
+
 ## From 5.x to 5.4.x
 ### API changes:
 * Token revocation endpoint now requires strict client authentication as required by the RFC 7009. So clients need to send `client_id` (in case of public clients) and `client_id` & `client_secret` (for private clients).
