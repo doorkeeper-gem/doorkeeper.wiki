@@ -11,7 +11,7 @@ More info:
 ## Finding help
 
 - [Stack overflow questions tagged as doorkeeper](http://stackoverflow.com/questions/tagged/doorkeeper)
-- [How to's](#how-tos)
+- [How to's / Tutorials](#how-tos--tutorials)
 
 ## See it in action
 
