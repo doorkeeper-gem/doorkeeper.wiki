@@ -440,13 +440,14 @@ Completed 401 Unauthorized in 1ms
 
 ## POST /oauth/revoke
 
-Revokes the given token, requires authentication
+Revokes the given token, requires authentication in header with application client id and client secret (https://github.com/doorkeeper-gem/doorkeeper/issues/1412#issuecomment-631938006)
+
 
 ### curl command
 
 ```
 curl -F token=53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc35c2eed4146a17c \
- -H "Authorization: Bearer 53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc35c2eed4146a17c" \
+ -H "Authorization: Basic Base64(client_id:client_secret) \
  -X POST localhost:3000/oauth/revoke
 ```
 
