@@ -34,6 +34,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 ## How to's / Tutorials
 
 - [Rails API authentication with Devise and Doorkeeper](https://scotch.io/@jiggs/rails-api-doorkeeper-devise)
+- [How to implement Rails API authentication with Devise and Doorkeeper](https://rubyyagi.com/rails-api-authentication-devise-doorkeeper/)
 - [OAuth Implicit Grant with Grape, Doorkeeper and AngularJS](https://www.monterail.com/blog/2014/oauth-implicit-grant-with-grape-doorkeeper-and-angularjs)
 - [Using with `protected_attributes` gem](https://github.com/doorkeeper-gem/doorkeeper/wiki/Using-protected_attributes-in-Rails-4)
 - [Using ActionController::Metal with doorkeeper](https://github.com/applicake/doorkeeper/wiki/ActionController::Metal-with-doorkeeper)
