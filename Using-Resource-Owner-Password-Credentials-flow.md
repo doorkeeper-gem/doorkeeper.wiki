@@ -60,12 +60,12 @@ access_token = client.password.get_token('user@example.com', 'sekret')
 puts access_token.token
 ```
 
-NOTE: this syntax might be old, password grant flow doesn't need client credentials. See https://github.com/doorkeeper-gem/doorkeeper/issues/561.
-
 That will make a POST request to the OAuth providers `/oauth/token` endpoint, with the params:
 
 ```json
 {
+  "clientid"      : "the_client_id",
+  "secret"        : "the_client_secret",
   "grant_type"    : "password",
   "username"      : "user@example.com",
   "password"      : "sekret"
