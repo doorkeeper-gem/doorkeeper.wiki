@@ -54,7 +54,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
 ### Extending
 
 - [Using OmniAuth to authenticate for Doorkeeper](http://www.polyglotprogramminginc.com/using-omniauth-to-authenticate-for-doorkeeper/)
-- [Create an OmniAuth strategy for your provider](https://github.com/applicake/doorkeeper/wiki/Create-a-OmniAuth-strategy-for-your-provider)
+- [Create an OmniAuth strategy for your provider](https://github.com/applicake/doorkeeper/wiki/Create-an-OmniAuth-strategy-for-your-provider)
 - [Associate users to OAuth applications (ownership)](https://github.com/applicake/doorkeeper/wiki/Associate-users-to-OAuth-applications-%28ownership%29)
 - [CORS - Cross Origin Resource Sharing](https://github.com/applicake/doorkeeper/wiki/%5BCORS%5D-Cross-Origin-Resource-Sharing)
 - [Rate limit with Redis](https://github.com/applicake/doorkeeper/wiki/Rate-limit-with-Redis)
