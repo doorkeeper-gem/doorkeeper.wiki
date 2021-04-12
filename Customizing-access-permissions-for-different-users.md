@@ -27,7 +27,7 @@ end
 
 You can change join table name or references names as you want.
 
-## Model
+### Model
 
 Add the _has_and_belongs_to_many_ association to your users model.
 Note that if you have changed join table name or references names, you should provide this information to your association.
@@ -40,7 +40,7 @@ class User < ApplicationRecord
 # ...
 ```
 
-## Doorkeeper initializer
+### Doorkeeper initializer
 
 And finally provide the initializer with _authorize_resource_owner_for_client_ option.
 
