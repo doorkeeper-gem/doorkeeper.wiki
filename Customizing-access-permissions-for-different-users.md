@@ -30,7 +30,7 @@ You can change join table name or references names as you want.
 ### Model
 
 Add the _has_and_belongs_to_many_ association to your users model.
-Note that if you have changed join table name or references names, you should provide this information to your association.
+Note that if you have changed join table name or references names, you need to provide this information to your association.
 
 ```ruby
 class User < ApplicationRecord
