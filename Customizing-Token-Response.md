@@ -21,6 +21,13 @@ Don't forget to add `lib/` directory to the autoload paths if you are using Rail
 # config/application.rb
 
 config.autoload_paths << "#{Rails.root}/lib"
+
+config.after_initialize do
+    ...
+    require 'custom_token_response'
+
+end
+
 ```
 
 Then include that module in a Doorkeeper TokenResponse class by adding the following line to the end of the `config/initializers/doorkeeper.rb` file:
