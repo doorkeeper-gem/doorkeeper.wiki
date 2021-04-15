@@ -48,10 +48,10 @@ And finally provide the initializer with _authorize_resource_owner_for_client_ o
 Doorkeeper.configure do
   # ...
   authorize_resource_owner_for_client do |application, resource_owner|
-    resource_owner.oauth_applications.include? application
+    resource_owner.oauth_applications.map(&:attributes).include? application.attributes
   end
   # ...
 end
 ```
 
-Enjoy!
+Recommend you not to use #include? directly, because two equal objects may return false on comparison, because your Doorkeeper Application class may change during the application operation.
