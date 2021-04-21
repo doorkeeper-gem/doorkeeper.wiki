@@ -32,7 +32,7 @@ invalid_request:
 ```
 
 ### Database changes:
-* As [RFC6749#section-3.3](https://tools.ietf.org/html/rfc6749#section-3.3), `scope` param need to be provided at authorization request in case server doesn't defined `default_scope` --> Change column attribute: `scopes` of `oauth_access_grants` (table that saving authorization_code) MUST NOT be null.
+* As [RFC6749#section-3.3](https://tools.ietf.org/html/rfc6749#section-3.3), `scope` param need to be provided at authorization request in case server doesn't defined `default_scope` --> Change column attribute: `scopes` of `oauth_access_grants` (table that saving authorization_code) MUST NOT be null. See https://stackoverflow.com/a/58714209/10780636 for details
 * Change made at: `lib/generators/doorkeeper/templates/migration.rb.erb`
 Of the `oauth_access_grants` table, change `scopes` to [null: false, default: ''](https://github.com/doorkeeper-gem/doorkeeper/pull/1277/files#diff-30a229e46cde1768502bf85189f63440R27)
 
