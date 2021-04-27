@@ -447,7 +447,7 @@ Revokes the given token, requires authentication in header with application clie
 
 ```
 curl -F token=53cff8f4a549beb1c38704158b0f6608a2382f094b6947ecc35c2eed4146a17c \
- -H "Authorization: Basic Base64(client_id:client_secret) \
+ -H "Authorization: Basic Base64(client_id:client_secret)" \
  -X POST localhost:3000/oauth/revoke
 ```
 
