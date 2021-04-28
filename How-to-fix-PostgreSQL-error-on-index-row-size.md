@@ -8,7 +8,7 @@ When a user creates an oauth token, the following error is generated:
 ERROR: index row size [NUMBER] exceeds maximum [NUMBER] for index "index_oauth_access_tokens_on_refresh_token" HINT: Values larger than [NUMBER]/[NUMBER] of a buffer page cannot be indexed. Consider a function index of an MD5 hash of the value, or use full text indexing. 
 ```
 
-The error with index `index_oauth_access_tokens_on_token` is also possible. Replace the column name accordingly in below solution
+The error with index `index_oauth_access_tokens_on_token` is also possible. Replace the column name accordingly in below solution.
 
 # The Cause
 
