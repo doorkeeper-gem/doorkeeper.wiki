@@ -54,4 +54,4 @@ Doorkeeper.configure do
 end
 ```
 
-Recommend you not to use #include? directly, because two equal objects may return false on comparison, because your Doorkeeper Application class may change during the work of application.
+Recommend you not to use #include? directly on _ActiveRecord_ classes, because two equal objects may return false on comparison, because your Doorkeeper Application class may change during the work of application.
