@@ -11,6 +11,8 @@ In your Doorkeeper configuration initializer, have a line like this:
 grant_flows ['client_credentials']
 ```
 
+[[Remove|Allow-blank-redirect-URI-for-Applications]] the `null: false` from the Doorkeeper migration for `t.text :redirect_uri column`  to allow applications to use the **client_credentials** flow without specifying a redirect URL.
+
 ## Usage
 
 To get an access token from client credentials flow, you have to do a `post` to `/oauth/token` endpoint:
