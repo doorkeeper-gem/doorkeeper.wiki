@@ -37,7 +37,9 @@ Doorkeeper.configure do
   # ...
 end
 
-Doorkeeper::OAuth::TokenResponse.send :prepend, CustomTokenResponse
+Rails.application.config.to_prepare do
+  Doorkeeper::OAuth::TokenResponse.send :prepend, CustomTokenResponse
+end
 ```
 
 And that is all you need! You can try to check it from the rails console now:
