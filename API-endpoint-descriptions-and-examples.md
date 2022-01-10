@@ -426,8 +426,7 @@ Completed 200 OK in 2ms
 
 ### command output
 ```
-{"error":"invalid_request",
-"error_description":"The request is missing a required parameter, includes an unsupported parameter value, or is otherwise malformed."}
+{"error":"invalid_token","error_description":"The access token is invalid","state":"unauthorized"}
 ```
 
 ### server output
