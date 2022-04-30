@@ -73,6 +73,7 @@ Doorkeeper is in constant development and things change fast! Check out the [upg
   - [doorkeeper-grants_assertion](https://github.com/doorkeeper-gem/doorkeeper-grants_assertion): Assertion grant extension for Doorkeeper
   - [doorkeeper_scopes_per_flow](https://github.com/aimannajjar/doorkeeper_scopes_per_flow): Limit scopes available per flow/grant_type and specify a default one for each flow
   - [doorkeeper-openid_connect](https://github.com/doorkeeper-gem/doorkeeper-openid_connect): Implements an OpenID Connect authentication provider on top of Doorkeeper
+  - [doorkeeper-device_authorization_grant](https://github.com/exop-group/doorkeeper-device_authorization_grant): OAuth 2.0 Device Authorization Grant extension for Doorkeeper
 
 ### Flows
 
