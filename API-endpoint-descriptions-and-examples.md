@@ -23,12 +23,12 @@
 
 What follows are descriptions, sample usage, outputs, and server outputs for each of the Doorkeeper API endpoints.
 
-## GET    /oauth/authorize/:code
+## GET    /oauth/authorize/native
 Provides a page with the authorization code.
 
 ### curl command
 ```
-curl http://localhost:3000/oauth/authorize/fd0847dbb559752d932dd3c1ac34ff98d27b11fe2fea5a864f44740cd7919ad0
+curl http://localhost:3000/oauth/authorize/native?code=fd0847dbb559752d932dd3c1ac34ff98d27b11fe2fea5a864f44740cd7919ad0
 ```
 ### command output
 HTML page that includes the following content:
@@ -39,7 +39,7 @@ HTML page that includes the following content:
 
 ### server output
 ```
-Started GET "/oauth/authorize/fd0847dbb559752d932dd3c1ac34ff98d27b11fe2fea5a864f44740cd7919ad0" for 127.0.0.1 at 2014-02-26 17:42:14 -0500
+Started GET "/oauth/authorize/native" for 127.0.0.1 at 2014-02-26 17:42:14 -0500
 Processing by Doorkeeper::AuthorizationsController#show as */*
 Parameters: {"code"=>"fd0847dbb559752d932dd3c1ac34ff98d27b11fe2fea5a864f44740cd7919ad0"}
 User Load (0.1ms)  SELECT "users".* FROM "users" WHERE "users"."email" IS NULL LIMIT 1
