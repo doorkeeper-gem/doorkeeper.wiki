@@ -1,7 +1,7 @@
 # Routes in our system
 
 ```
-                              GET    /oauth/authorize/:code(.:format)                   doorkeeper/authorizations#show
+   native_oauth_authorization GET    /oauth/authorize/native(.:format)                  doorkeeper/authorizations#show
           oauth_authorization GET    /oauth/authorize(.:format)                         doorkeeper/authorizations#new
                               POST   /oauth/authorize(.:format)                         doorkeeper/authorizations#create
                               DELETE /oauth/authorize(.:format)                         doorkeeper/authorizations#destroy
