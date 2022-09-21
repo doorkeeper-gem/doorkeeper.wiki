@@ -1,8 +1,8 @@
-The intent of this document is to make migration of breaking changes as easy as possible. Please note that all breaking changes may not be included here. Please check the [CHANGELOG.md](https://github.com/doorkeeper-gem/doorkeeper/blob/master/CHANGELOG.md) for a full list of changes before finalizing the upgrade process.
+The intent of this document is to make migration of breaking changes as easy as possible. Please note that all breaking changes may not be included here. Please check the [CHANGELOG.md](https://github.com/doorkeeper-gem/doorkeeper/blob/main/CHANGELOG.md) for a full list of changes before finalizing the upgrade process.
 
 ## Newer versions
 
-Follow latest changes (specially backwards incompatible ones, we follow semantic versioning) in the CHANGELOG: https://github.com/doorkeeper-gem/doorkeeper/blob/master/CHANGELOG.md.
+Follow latest changes (specially backwards incompatible ones, we follow semantic versioning) in the CHANGELOG: https://github.com/doorkeeper-gem/doorkeeper/blob/main/CHANGELOG.md.
 
 ## From 5.x to 5.5.x
 ### API changes:
