@@ -64,8 +64,8 @@ That will make a POST request to the OAuth providers `/oauth/token` endpoint, wi
 
 ```json
 {
-  "clientid"      : "the_client_id",
-  "secret"        : "the_client_secret",
+  "client_id"      : "the_client_id",
+  "client_secret"        : "the_client_secret",
   "grant_type"    : "password",
   "username"      : "user@example.com",
   "password"      : "sekret"
