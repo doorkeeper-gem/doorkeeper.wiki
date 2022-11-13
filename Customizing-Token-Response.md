@@ -4,7 +4,8 @@ In some cases you may need to extend OAuth2 token response with some additional 
 module CustomTokenResponse
   def body
     additional_data = {
-      'username' => env[:clearance].current_user.username # or any other global storage like RequestStore / Rails Current / etc,
+      # use any global storage like RequestStore / Rails Current / etc
+      'username' => env[:clearance].current_user.username,
       'userid' => @token.resource_owner_id # you have an access to the @token object
       # any other data
     }
