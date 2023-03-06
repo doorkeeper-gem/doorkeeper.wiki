@@ -2,7 +2,7 @@ Check out these example applications:
 
 ### Provider examples
 
-- Rails 3.1 app with devise and doorkeeper: [Source Code](https://github.com/applicake/doorkeeper-provider-app) - [Live demo](http://doorkeeper-provider.herokuapp.com)
+- Rails 3.1 app with devise and doorkeeper: [Source Code](https://github.com/applicake/doorkeeper-provider-app) - [Live demo](http://doorkeeper-provider.herokuapp.com)(demo needs fix)
 - Rails 3.2 app with devise, doorkeeper and Mongoid: [Source Code](https://github.com/gottfrois/doorkeeper-provider-app) - [Live demo](http://doorkeeper-provider-mongoid.herokuapp.com/)(demo needs fix)
 - Rails 4.2.2 app with devise, doorkeeper, cancan and rspec tests [Source Code](https://github.com/rilian/devise-doorkeeper-cancan-api-example)
 
