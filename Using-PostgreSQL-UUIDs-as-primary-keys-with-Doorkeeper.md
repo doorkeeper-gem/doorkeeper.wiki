@@ -64,8 +64,8 @@ Here's the diff:
 -      t.references  :resource_owner
 -      t.references  :application
 +    create_table :oauth_access_tokens, id: :uuid do |t|
-+      t.references  :resource_owner_id, type: :uuid
-+      t.references  :application, type: :uuid
++      t.references  :resource_owner, type: :uuid
++      t.references  :application,    type: :uuid
        t.string   :token,             null: false
        t.string   :refresh_token
        t.integer  :expires_in
