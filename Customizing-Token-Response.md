@@ -19,16 +19,10 @@ end
 Don't forget to add `lib/` directory to the autoload paths if you are using Rails >= 4.
 
 ```ruby
-# config/application.rb
-
-config.autoload_paths << "#{Rails.root}/lib"
-
-config.after_initialize do
-    ...
-    require 'custom_token_response'
-
-end
-
+# Please, add to the `ignore` list any other `lib` subdirectories that do
+# not contain `.rb` files, or that should not be reloaded or eager loaded.
+# Common ones are `templates`, `generators`, or `middleware`, for example.
+config.autoload_lib(ignore: %w(templates tasks))
 ```
 
 Then include that module in a Doorkeeper TokenResponse class by adding the following line to the end of the `config/initializers/doorkeeper.rb` file:
@@ -38,6 +32,7 @@ Doorkeeper.configure do
   # ...
 end
 
+require 'custom_token_response'
 Rails.application.config.to_prepare do
   Doorkeeper::OAuth::TokenResponse.send :prepend, CustomTokenResponse
 end
