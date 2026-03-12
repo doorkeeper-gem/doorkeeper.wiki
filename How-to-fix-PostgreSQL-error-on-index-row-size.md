@@ -52,3 +52,18 @@ Indexes:
 ```
 
 This solution 'works for me' - any feedback is appreciated.
+
+# Alternative Solution (PostgreSQL 10+)
+
+We can use [hash indexes](https://www.postgresql.org/docs/10/hash-intro.html) available on PostgreSQL 10+ instead of doing MD5 of the token:
+```ruby
+add_index :oauth_access_tokens, :token, unique: true
+add_index :oauth_access_tokens, :refresh_token, unique: true
+```
+to
+```ruby
+add_index :oauth_access_tokens, :token, using: :hash
+add_index :oauth_access_tokens, :refresh_token, using: :hash
+```
+
+We cannot create hash indexes as UNIQUE, but that's an acceptable trade-off -- most of the times, the number of records will be quite less per bucket.
