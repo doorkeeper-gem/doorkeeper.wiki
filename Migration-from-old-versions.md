@@ -4,6 +4,10 @@ The intent of this document is to make migration of breaking changes as easy as 
 
 Follow latest changes (specially backwards incompatible ones, we follow semantic versioning) in the CHANGELOG: https://github.com/doorkeeper-gem/doorkeeper/blob/main/CHANGELOG.md.
 
+## From 5.9.1+
+### I18n changes:
+* Starting from 5.9.1 several I18n colons are no longer hardcoded in the views — they are now part of the translation strings. If you have customized Doorkeeper views and/or changed translations - see (#1809)[https://github.com/doorkeeper-gem/doorkeeper/pull/1809/changes] for more details.
+
 ## From 5.x to 5.5.x
 ### API changes:
 * Starting from Doorkeeper 5.5 client authentication for Resource Owner Password Grant is **required** as stated in OAuth RFC.
