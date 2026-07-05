@@ -4,6 +4,89 @@ The intent of this document is to make migration of breaking changes as easy as 
 
 Follow latest changes (specially backwards incompatible ones, we follow semantic versioning) in the CHANGELOG: https://github.com/doorkeeper-gem/doorkeeper/blob/main/CHANGELOG.md.
 
+## From 5.x to 6.0
+
+### Client authentication registry ([#1840](https://github.com/doorkeeper-gem/doorkeeper/pull/1840))
+
+Doorkeeper resolves client authentication at the token/revocation/introspection endpoints through a registry of named strategies (RFC 6749 §2.3) instead of the previous hard-coded basic/params lookup. This section collects the breaking changes, deprecations and migration steps for this change.
+
+#### What changed
+
+The new `client_authentication` config option declares which methods Doorkeeper accepts and the order in which they are tried:
+
+```ruby
+Doorkeeper.configure do
+  # This is the default
+  client_authentication %i[client_secret_basic client_secret_post none]
+end
+```
+
+The three built-in strategies are:
+
+| Strategy | Description |
+|---|---|
+| `client_secret_basic` | Credentials in the HTTP `Authorization: Basic` header (RFC 6749 §2.3.1) |
+| `client_secret_post` | Credentials (`client_id`/`client_secret`) in the request body |
+| `none` | Public clients: a bare `client_id` in the request body, no secret |
+
+You can register your own strategy with:
+
+```ruby
+Doorkeeper::ClientAuthentication.register(:my_method, MyStrategy)
+```
+
+A strategy responds to `matches_request?` and `authenticate`, returning a `Doorkeeper::ClientAuthentication::Credentials`. See [Changing how clients are authenticated](https://github.com/doorkeeper-gem/doorkeeper/wiki/Changing-how-clients-are-authenticated) for the full contract.
+
+#### Breaking changes
+
+##### Client credentials are no longer read from the query string
+
+The `client_secret_post` and `none` strategies now look at the request body only (`request.request_parameters`), per RFC 6749 §2.3.1 — sending secrets in a URI query is explicitly discouraged by the spec (secrets end up in server logs, proxies and browser history). This applies to **every endpoint that authenticates clients: token, revocation (`/oauth/revoke`) and introspection (`/oauth/introspect`)** — they all resolve client authentication through the same registry. Clients that passed `client_id`/`client_secret` in the query string of any of these endpoints will stop authenticating and must move the credentials into the request body (or use HTTP Basic).
+
+##### The `none` strategy requires a blank `Authorization` header
+
+A request that carries a non-blank `Authorization` header (e.g. a `Bearer` token, or a malformed `Basic` header) is attempting header-based authentication and is no longer silently treated as an unauthenticated public client the way the legacy `from_params` extractor did. Public clients must send their `client_id` in the request body without an `Authorization` header.
+
+##### `Doorkeeper::OAuth::Client::Credentials` has moved
+
+The class now lives at `Doorkeeper::ClientAuthentication::Credentials`. The old constant remains as a deprecated alias for one release (marked with `deprecate_constant`, so Ruby warns on access when deprecation warnings are enabled) so referencing code does not raise `NameError` — but its legacy `.from_request` / `.from_basic` / `.from_params` class methods are gone (extraction now goes through the registry). Update references to the new constant.
+
+##### `client_authentication` is honoured exactly as written
+
+Both the array form (`client_authentication %i[client_secret_basic client_secret_post none]`) and the varargs form (`client_authentication :client_secret_basic, :client_secret_post`) are accepted, and nothing (in particular `:none`) is appended — a restrictive configuration is never silently broadened. A configuration that resolves to zero registered methods is logged as an error at boot instead of silently failing every client authentication.
+
+#### Deprecations
+
+##### `client_credentials` option → `client_authentication`
+
+The `client_credentials` config option is deprecated in favour of `client_authentication`. During the deprecation window the legacy values are mapped automatically:
+
+| Legacy value | Mapped to |
+|---|---|
+| `:from_basic` | `:client_secret_basic` |
+| `:from_params` | `:client_secret_post` (+ `:none`, see below) |
+
+`:none` (public client support) is appended only when `:from_params` was configured — that is the only legacy method that accepted a bare `client_id` without a secret. A Basic-only configuration (`client_credentials :from_basic`) is therefore **not** silently broadened to accept public clients.
+
+If both `client_credentials` and `client_authentication` are set, `client_authentication` wins and Doorkeeper warns about the conflict at boot.
+
+##### Callables passed to `client_credentials`
+
+A callable passed to `client_credentials` (e.g. `client_credentials ->(request) { [client_id, client_secret] }`) is wrapped in a legacy adapter (`Doorkeeper::ClientAuthentication::LegacyCallable`) so it keeps working during the deprecation window. Migrate it to a registered strategy via `Doorkeeper::ClientAuthentication.register` before the `client_credentials` option is removed.
+
+##### `client_credentials_methods` → `client_authentication_methods`
+
+`Doorkeeper.config.client_credentials_methods` has been renamed to `client_authentication_methods`. The old name remains as a delegating alias that emits a one-shot deprecation warning. The alias returns the legacy method-name symbols (e.g. `:from_basic`, `:from_params`) rather than the internal `Method` objects, so external consumers such as `doorkeeper-openid_connect` (which map those symbols in `token_endpoint_auth_methods_supported`) keep working unchanged for one release.
+
+#### Upgrade notes
+
+1. **Audit your clients**: if any of them send `client_id`/`client_secret` in the token endpoint query string, switch them to the request body or HTTP Basic *before* upgrading.
+2. **Update your initializer**: replace `client_credentials :from_basic, :from_params` with `client_authentication %i[client_secret_basic client_secret_post none]` (drop `none` if you don't serve public clients).
+3. **Migrate custom callables**: if you passed a lambda/proc to `client_credentials`, rewrite it as a strategy class and register it with `Doorkeeper::ClientAuthentication.register`, then reference it by name in `client_authentication`.
+4. **Update constant references**: `Doorkeeper::OAuth::Client::Credentials` → `Doorkeeper::ClientAuthentication::Credentials`.
+5. **Update config readers**: `Doorkeeper.config.client_credentials_methods` → `Doorkeeper.config.client_authentication_methods`.
+6. **Check public clients**: make sure they send a bare `client_id` in the request body with no `Authorization` header — requests with a stray non-blank header are now rejected.
+
 ## From 5.9.1+
 ### I18n changes:
 * Starting from 5.9.1 several I18n colons are no longer hardcoded in the views — they are now part of the translation strings. If you have customized Doorkeeper views and/or changed translations - see (#1809)[https://github.com/doorkeeper-gem/doorkeeper/pull/1809/changes] for more details.
