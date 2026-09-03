@@ -87,6 +87,20 @@ A callable passed to `client_credentials` (e.g. `client_credentials ->(request) 
 5. **Update config readers**: `Doorkeeper.config.client_credentials_methods` → `Doorkeeper.config.client_authentication_methods`.
 6. **Check public clients**: make sure they send a bare `client_id` in the request body with no `Authorization` header — requests with a stray non-blank header are now rejected.
 
+### Fallback secret upgrade race fix ([#1923](https://github.com/doorkeeper-gem/doorkeeper/pull/1923))
+
+When a fallback secret strategy is configured (`hash_application_secrets` / `hash_token_secrets` with `fallback:`), a credential that matches in the fallback format is automatically re-stored in the current format. On Active Record this upgrade now uses a conditional `update_all` instead of `#update`. This fixes a race condition where a concurrent `#renew_secret` could be silently undone by a stale upgrade write, leaving the superseded secret valid (pre-existing since fallback secrets were introduced in v5.1.0).
+
+#### What changed
+
+- The upgrade writes only while the column still holds the value that matched (and, under optimistic locking, the lock version the instance was read with). A lost race skips the upgrade instead of overwriting the new secret; the credential stays in the fallback format and is upgraded by whichever authentication comes next.
+- The write is a single `update_all` statement, so **model callbacks and validations no longer run** on this path, and other unsaved changes on the instance are not written along with it. Timestamps (`updated_at` / `updated_on`, honouring `record_timestamps`) and optimistic locking are still maintained, and the instance is brought in step with the row afterwards.
+- The upgrade goes through two ORM hooks on the model class: `write_upgraded_secret(instance, attr, matched, upgraded)`, which returns whether the row was written, and `restore_matched_secret(instance, attr, matched)`, called when it was not. The default implementations preserve the historical `#update` behaviour, so ORM extensions (doorkeeper-mongodb, doorkeeper-sequel) behave exactly as before until they implement a conditional write in their own terms.
+
+#### Upgrade notes
+
+None for most applications. If you rely on model callbacks or validations running when a fallback secret is upgraded on match (e.g. an `after_update` on `Doorkeeper::Application`, `AccessToken` or `AccessGrant` that observes the secret column), be aware that the Active Record upgrade path no longer triggers them. Applications without a fallback strategy never reach this path.
+
 ## From 5.9.1+
 ### I18n changes:
 * Starting from 5.9.1 several I18n colons are no longer hardcoded in the views — they are now part of the translation strings. If you have customized Doorkeeper views and/or changed translations - see (#1809)[https://github.com/doorkeeper-gem/doorkeeper/pull/1809/changes] for more details.
