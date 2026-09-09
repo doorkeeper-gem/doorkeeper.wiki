@@ -101,6 +101,51 @@ When a fallback secret strategy is configured (`hash_application_secrets` / `has
 
 None for most applications. If you rely on model callbacks or validations running when a fallback secret is upgraded on match (e.g. an `after_update` on `Doorkeeper::Application`, `AccessToken` or `AccessGrant` that observes the secret column), be aware that the Active Record upgrade path no longer triggers them. Applications without a fallback strategy never reach this path.
 
+### `private_key_jwt` audience is built from the server's own identity ([#1926](https://github.com/doorkeeper-gem/doorkeeper/pull/1926))
+
+`private_key_jwt` client authentication (opt-in, added in 6.0.0.beta2 by [#1896](https://github.com/doorkeeper-gem/doorkeeper/pull/1896)) checks the `aud` claim of a client assertion against the audiences this server accepts. Those audiences are now derived only from the server's configured identity — the `issuer` option or `Rails.application.routes.default_url_options[:host]` — and never from the request's `Host` header. The audience is the claim that ties an assertion to one authorization server, so it cannot come from a value the caller controls; previously, a server with neither option configured built the endpoint URLs from the incoming request, which allowed an assertion minted for another authorization server to be replayed against it.
+
+#### What changed
+
+- The acceptable audiences are the `issuer` string (when set), the URL of the endpoint being called and the token endpoint URL — the two URLs built from `default_url_options[:host]`, or from `issuer` when it is an absolute URL. The `Host` / `X-Forwarded-Host` headers are no longer consulted.
+- A server that enables `private_key_jwt` but configures **neither** `issuer` **nor** `default_url_options[:host]` has no acceptable audience and refuses every client assertion with `invalid_client` (401). Doorkeeper reports this at boot with an error-level log line:
+
+  ```
+  [DOORKEEPER] private_key_jwt client authentication is enabled, but the server identifies itself nowhere, so no audience is acceptable and every client assertion will be refused. Configure issuer, or Rails.application.routes.default_url_options[:host].
+  ```
+
+- The audience is decided before the client is looked up, so such a server refuses without fetching the client's `jwks_uri`.
+
+#### Who is affected
+
+Only deployments that list `:private_key_jwt` in `client_authentication` **and** set neither `issuer` nor `Rails.application.routes.default_url_options[:host]`. Deployments on the default client authentication methods, or that already configure either option, are not affected.
+
+#### Upgrade notes
+
+1. Give the server an identity. Either option is enough; `issuer` is the one the Authorization Server Metadata endpoint (RFC 8414) and RFC 9207 already use, so it is the natural choice:
+
+   ```ruby
+   # config/initializers/doorkeeper.rb
+   Doorkeeper.configure do
+     issuer "https://auth.example.com"
+   end
+   ```
+
+   or
+
+   ```ruby
+   # config/environments/production.rb
+   Rails.application.routes.default_url_options[:host] = "auth.example.com"
+   ```
+
+   Action Mailer's `config.action_mailer.default_url_options` is a separate setting and is not consulted.
+
+2. Make sure the identity matches what your clients already send as `aud`: the token endpoint URL (`https://auth.example.com/oauth/token`, per OIDC Core §9) or the issuer identifier. An `issuer` that is not an absolute URL is accepted as an audience literally, but then no endpoint URL can be derived from it, so clients sending the token endpoint URL still need `default_url_options[:host]`.
+
+3. Check the boot log after deploying: the `[DOORKEEPER] private_key_jwt client authentication is enabled, but the server identifies itself nowhere` line means assertions are being refused.
+
+No change is needed on the client side. Once the server's identity matches the `aud` value clients already send, `private_key_jwt` authentication resumes.
+
 ## From 5.9.1+
 ### I18n changes:
 * Starting from 5.9.1 several I18n colons are no longer hardcoded in the views — they are now part of the translation strings. If you have customized Doorkeeper views and/or changed translations - see (#1809)[https://github.com/doorkeeper-gem/doorkeeper/pull/1809/changes] for more details.
