@@ -5,7 +5,7 @@
 More info:
 
 - [Supported OAuth 2 features](https://github.com/applicake/doorkeeper/wiki/Supported-Features)
-- [Supported Ruby & Rails versions](https://github.com/doorkeeper-gem/doorkeeper/blob/master/.travis.yml)
+- [Supported Ruby & Rails versions](https://github.com/doorkeeper-gem/doorkeeper/blob/main/.github/workflows/ci.yml)
 - [Official guides](https://doorkeeper.gitbook.io/guides/)
 
 ## Finding help
