@@ -6,6 +6,50 @@ Follow latest changes (specially backwards incompatible ones, we follow semantic
 
 ## From 5.x to 6.0
 
+### Authorization Server Metadata endpoint ([#1838](https://github.com/doorkeeper-gem/doorkeeper/pull/1838))
+
+`use_doorkeeper` now also draws `GET /.well-known/oauth-authorization-server` (`doorkeeper/metadata#show`), outside the `oauth` scope. The response is built from your Doorkeeper configuration (RFC 8414).
+
+#### Who is affected
+
+Applications that already serve their own document at `/.well-known/oauth-authorization-server`, for example to advertise a `registration_endpoint` for dynamic client registration (RFC 7591). `use_doorkeeper` usually sits near the top of `config/routes.rb`, so Doorkeeper's route is drawn first and replaces yours. Nothing warns, and the app still boots.
+
+Check with:
+
+```
+bin/rails routes | grep oauth-authorization-server
+```
+
+#### Upgrade notes
+
+Choose one:
+
+1. Keep your own endpoint and skip Doorkeeper's:
+
+   ```ruby
+   use_doorkeeper do
+     skip_controllers :metadata
+   end
+   ```
+
+   `skip_controllers` replaces the skip list each time it is called. It does not add to it. If you already skip other controllers, add `:metadata` to that same call:
+
+   ```ruby
+   use_doorkeeper do
+     skip_controllers :applications, :authorized_applications, :metadata
+   end
+   ```
+
+2. Remove your own endpoint and use Doorkeeper's. Move any extra fields into `custom_metadata`, and set `issuer` (it defaults to the request base URL):
+
+   ```ruby
+   # config/initializers/doorkeeper.rb
+   Doorkeeper.configure do
+     issuer "https://auth.example.com"
+     custom_metadata registration_endpoint: "https://auth.example.com/oauth/register"
+   end
+   ```
+
 ### Client authentication registry ([#1840](https://github.com/doorkeeper-gem/doorkeeper/pull/1840))
 
 Doorkeeper resolves client authentication at the token/revocation/introspection endpoints through a registry of named strategies (RFC 6749 §2.3) instead of the previous hard-coded basic/params lookup. This section collects the breaking changes, deprecations and migration steps for this change.
